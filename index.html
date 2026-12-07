@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرسة الرفاع الإعدادية للبنين - رغبات التفريع للمرحلة الثانوية</title>
+    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب والحديث -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo و Tajawal للغة العربية من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a5f',
+                            900: '#0f2542',
+                            950: '#09172b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col justify-between selection:bg-blue-200 selection:text-navy-900">
+
+    <!-- الشريط العلوي (الترويسة الرسمية) -->
+    <header class="bg-gradient-to-l from-navy-950 via-navy-900 to-navy-800 text-white shadow-lg border-b-4 border-amber-500">
+        <div class="max-w-3xl mx-auto px-4 py-8 sm:py-10 text-center">
+            <!-- أيقونة شعار تعليمي بسيط -->
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 mb-4 shadow-inner">
+                <svg class="w-9 h-9 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path>
+                </svg>
+            </div>
+            
+            <p class="text-blue-200 text-xs sm:text-sm font-semibold tracking-wide mb-1">مملكة البحرين - وزارة التربية والتعليم</p>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">
+                مدرسة الرفاع الإعدادية للبنين
+            </h1>
+            <div class="inline-block bg-white/10 px-4 py-1.5 rounded-full border border-white/15 mt-1">
+                <h2 class="text-base sm:text-xl font-bold text-amber-300">
+                    لإدخال رغبات التفريع للمرحلة الثانوية
+                </h2>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-xl w-full mx-auto px-4 py-8 sm:py-12">
+        
+        <!-- بطاقة البحث والاستعلام -->
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 transition-all">
+            <div class="text-center mb-6">
+                <h3 class="text-lg sm:text-xl font-bold text-navy-900">الاستعلام عن بيانات الدخول</h3>
+                <p class="text-sm text-slate-500 mt-1">أدخل الرقم الشخصي الخاص بك للحصول على اسم المستخدم وكلمة المرور</p>
+            </div>
+
+            <form id="searchForm" class="space-y-4" novalidate>
+                <div>
+                    <label for="cprInput" class="block text-sm font-bold text-slate-700 mb-2">
+                        الرقم الشخصي للطالب (CPR):
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="cprInput" 
+                            inputmode="numeric"
+                            autocomplete="off"
+                            placeholder="مثال: 120108372" 
+                            class="w-full text-center text-xl sm:text-2xl font-bold tracking-wider px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-xl text-navy-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-navy-800 focus:ring-4 focus:ring-navy-800/10 transition-all"
+                        >
+                    </div>
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="w-full bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-white font-bold text-lg py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <span>استعلام</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- رسالة الخطأ (مخفية افتراضياً) -->
+        <div id="errorBox" class="hidden mt-6 bg-red-50 border-r-4 border-red-600 rounded-xl p-4 sm:p-5 shadow-sm transition-all">
+            <div class="flex items-start gap-3">
+                <div class="flex-shrink-0 text-red-600 mt-0.5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="text-red-800 font-bold text-base">تعذر العثور على البيانات</h4>
+                    <p id="errorMessage" class="text-red-700 text-sm mt-1 leading-relaxed">
+                        الرقم الشخصي غير صحيح أو غير مسجل، يرجى التأكد والمحاولة مرة أخرى.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة عرض النتيجة (مخفية افتراضياً) -->
+        <div id="resultCard" class="hidden mt-6 bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden transition-all">
+            <!-- شريط علوي للبطاقة -->
+            <div class="bg-emerald-700 text-white px-6 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="font-bold text-sm sm:text-base">تم العثور على بيانات الطالب بنجاح</span>
+                </div>
+                <span id="studentClassBadge" class="bg-white/20 text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-lg">
+                    الفرقة: --
+                </span>
+            </div>
+
+            <!-- تفاصيل الطالب -->
+            <div class="p-6 sm:p-7 space-y-5">
+                
+                <!-- اسم الطالب -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+                    <span class="block text-xs font-bold text-slate-500 mb-1">اسم الطالب:</span>
+                    <p id="studentName" class="text-lg sm:text-xl font-extrabold text-navy-900">
+                        --
+                    </p>
+                </div>
+
+                <!-- اسم المستخدم وكلمة المرور -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- اسم المستخدم -->
+                    <div class="bg-blue-50/70 rounded-xl p-4 border border-blue-200/80 flex flex-col justify-between">
+                        <div>
+                            <span class="block text-xs font-bold text-blue-800 mb-1">اسم المستخدم (الرقم الشخصي):</span>
+                            <p id="studentUsername" dir="ltr" class="text-xl font-extrabold text-navy-900 text-right font-mono tracking-wider">
+                                --
+                            </p>
+                        </div>
+                        <button 
+                            type="button" 
+                            onclick="copyText('studentUsername', 'copyUserFeedback')"
+                            class="mt-3 w-full bg-white hover:bg-blue-100 text-blue-900 border border-blue-300 font-bold text-xs py-2 px-3 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span id="copyUserFeedback">نسخ اسم المستخدم</span>
+                        </button>
+                    </div>
+
+                    <!-- كلمة المرور -->
+                    <div class="bg-amber-50/80 rounded-xl p-4 border border-amber-200 flex flex-col justify-between">
+                        <div>
+                            <span class="block text-xs font-bold text-amber-900 mb-1">كلمة المرور:</span>
+                            <p id="studentPassword" dir="ltr" class="text-xl font-extrabold text-navy-950 text-right font-mono tracking-wider select-all">
+                                --
+                            </p>
+                        </div>
+                        <button 
+                            type="button" 
+                            onclick="copyText('studentPassword', 'copyPassFeedback')"
+                            class="mt-3 w-full bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs py-2 px-3 rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                            </svg>
+                            <span id="copyPassFeedback">نسخ كلمة المرور</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- تنبيه وتعليمات الدخول -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                    <p class="font-bold text-slate-800">خطوات إكمال الرغبات:</p>
+                    <p>1. انسخ <strong>اسم المستخدم</strong> و<strong>كلمة المرور</strong> أعلاه.</p>
+                    <p>2. اضغط على الزر الأزرق أدناه للانتقال إلى بوابة وزارة التربية والتعليم وإدخال الرغبات.</p>
+                </div>
+
+                <!-- أزرار الإجراءات السفلية -->
+                <div class="pt-2 space-y-3">
+                    <a 
+                        href="http://www.moedu.gov.bh/desired" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold text-base sm:text-lg py-3.5 px-5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
+                    >
+                        <span>الانتقال إلى موقع إدخال الرغبات</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+
+                    <button 
+                        type="button" 
+                        id="resetBtn"
+                        class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>بحث جديد لطالب آخر</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs sm:text-sm text-slate-500">
+        <p class="font-semibold text-navy-900">مدرسة الرفاع الإعدادية للبنين</p>
+        <p class="mt-1">كما يمكن الدخول عبر تطبيق نظام معلومات الطلبة <span dir="ltr" class="font-bold text-slate-700">(eduSIS)</span> أو صفحة <span dir="ltr" class="font-bold text-slate-700">SIS.MOE.GOV.BH</span></p>
+    </footer>
+
+    <!-- قاعدة بيانات الطلاب والمنطق البرمجي -->
+    <script>
+        // قاعدة البيانات الكاملة لجميع الطلاب الـ 310 المستخرجة بدقة من الملف المرفق
+        const studentsDatabase = {
+            "111032059": { name: "احمد جابر سلوم عبدالله", class: "31", pass: "76d3d2" },
+            "120703840": { name: "أحمد عبد الرحمن احمد الخليفات", class: "31", pass: "369722" },
+            "120397498": { name: "احمد عبد الرضا ابراهيم الونه", class: "31", pass: "8a4148" },
+            "120233690": { name: "احمد محمد عيد العميري", class: "31", pass: "6203ef" },
+            "120108372": { name: "بخيت راشد بخيت عامر", class: "31", pass: "5c4e36" },
+            "120812460": { name: "بدر عمر عوده الشرفات", class: "31", pass: "7b328f" },
+            "120109026": { name: "بندر عبد الخالق صالح عبد الرب", class: "31", pass: "606814" },
+            "120700980": { name: "حمد سعود علي المناصير", class: "31", pass: "fe5aff" },
+            "120714981": { name: "حمد صلاح علي ناصر الجلال", class: "31", pass: "c0ae82" },
+            "120812592": { name: "خالد فراس علي القحطاني", class: "31", pass: "e41576" },
+            "120109700": { name: "خليفه عبدالله خليفه الظهراني", class: "31", pass: "98145" },
+            "120235455": { name: "سلمان عبد الكريم حسين فافرسكا", class: "31", pass: "fb87b1" },
+            "120404877": { name: "صالح صلاح صالح العلص", class: "31", pass: "95f016" },
+            "120906546": { name: "صالح نجيب قايد الخلقي", class: "31", pass: "754bff" },
+            "121104737": { name: "طلال زاهد محمد الحجي", class: "31", pass: "55eeb" },
+            "121011364": { name: "عبد الرحمن مساعد صادق الجبلي", class: "31", pass: "cbe2f4" },
+            "120334860": { name: "عبد العزيز عبد الرحمن عبدالله بطي", class: "31", pass: "82c843" },
+            "120707020": { name: "عبدالله محمد موسى محمد", class: "31", pass: "960986" },
+            "120620723": { name: "عبد الوهاب غانم شامل طوكان", class: "31", pass: "Ode3f2" },
+            "120601648": { name: "علي جابر جاسم الرويعي", class: "31", pass: "c230ca" },
+            "120804115": { name: "علي حسين حسن الدرازي", class: "31", pass: "182fa2" },
+            "121011631": { name: "فهد احمد خميس الدوسري", class: "31", pass: "f3abb0" },
+            "121016005": { name: "فيصل حمد عبدالله العثمان", class: "31", pass: "21379" },
+            "120301580": { name: "فيصل مهند فيصل بابكر", class: "31", pass: "26ff4e" },
+            "120305216": { name: "فيصل وحيد اقبال البلوشي", class: "31", pass: "919dfa" },
+            "120215942": { name: "قصي عدنان احمد الكامل", class: "31", pass: "f6d817" },
+            "121104710": { name: "مؤمن عثمان باشري باشري", class: "31", pass: "8ecfc3" },
+            "120810336": { name: "محمد بسام ابراهيم الشروقي", class: "31", pass: "92ed3b" },
+            "120207605": { name: "محمد عقيل كل محمد", class: "31", pass: "fe34le" },
+            "120400340": { name: "محمد مشعل صالح جوهر", class: "31", pass: "3d728" },
+            "120805855": { name: "محمود عبد الواحد محمود شريف", class: "31", pass: "33460" },
+            "120604973": { name: "ناصر محمد ناصر مذکور", class: "31", pass: "03a658" },
+            "120822644": { name: "هيثم محمد صالح البورعي", class: "31", pass: "57ba63" },
+            "111123941": { name: "يحي احمد علي قاسم", class: "31", pass: "6700a0" },
+            "120107953": { name: "ابراهيم عمر موفق التكريتي", class: "32", pass: "ae1439" },
+            "120805219": { name: "احمد ابراهیم احمد ابراهیم", class: "32", pass: "dla06e" },
+            "120913780": { name: "أحمد محمد حسین معزب", class: "32", pass: "854ddc" },
+            "120912562": { name: "أحمد معين احمد الدودحي", class: "32", pass: "053630" },
+            "120424444": { name: "تركي محمود محمد بوعنق", class: "32", pass: "636c4a" },
+            "120109255": { name: "جمال ثامر محمد الجنيد", class: "32", pass: "12fc4f" },
+            "110920023": { name: "حسن عبد الرحمن يوسف يوسف", class: "32", pass: "d83422" },
+            "120911450": { name: "خالد احمد صالح الابراهيم", class: "32", pass: "93821" },
+            "120702541": { name: "خالد مصطفى عیسى صالح", class: "32", pass: "87784" },
+            "111273064": { name: "خليفه عامر احمد علي", class: "32", pass: "07aa10" },
+            "121108139": { name: "ريان عزمي محمد الخليفات", class: "32", pass: "fblaec" },
+            "140127348": { name: "ريكان راغب سالم الجوير", class: "32", pass: "20d448" },
+            "111240565": { name: "زياد عبد المالك ابراهيم ابراهيم", class: "32", pass: "20e00c" },
+            "120102374": { name: "سالم احمد سالم ابراهیم", class: "32", pass: "ee27d1" },
+            "111215790": { name: "سعود خليفه علي الرويعي", class: "32", pass: "0958" },
+            "120306140": { name: "صالح عبد السلام علي الراعي", class: "32", pass: "57239" },
+            "120811901": { name: "عايض راشد عايض النعيمي", class: "32", pass: "9dd3ef" },
+            "120701146": { name: "عبد الرحمن اياد احمد الدودحي", class: "32", pass: "a2f4ef" },
+            "120804565": { name: "عبد الرحمن عبد الرزاق احمد الشرعه", class: "32", pass: "9a020d" },
+            "130115207": { name: "عبد الرحمن فؤاد حمود الوعيل", class: "32", pass: "99fb69" },
+            "120700395": { name: "عبد الرحمن مبارك احمد الذوادي", class: "32", pass: "696206" },
+            "121105334": { name: "علي خالد عبد الكريم جلاخ", class: "32", pass: "80edf6" },
+            "121200850": { name: "علي محمد الحامد الحامد", class: "32", pass: "82c34d" },
+            "120809958": { name: "علي محمد عبدالله شبعان", class: "32", pass: "80cf3b" },
+            "111246598": { name: "علي معين سعيد الجعل", class: "32", pass: "20b616" },
+            "111025273": { name: "فيصل يوسف ميرزا مصطفى", class: "32", pass: "0b7fdd" },
+            "120550709": { name: "متعب عبد الله محمد السعد", class: "32", pass: "681a55" },
+            "120116065": { name: "محمد حامد عبدالله الحاج علي", class: "32", pass: "5d1b07" },
+            "111264103": { name: "محمد عدنان حسن جناحي", class: "32", pass: "3e214a" },
+            "121103226": { name: "نايف محمد علي منصر", class: "32", pass: "9a7475" },
+            "120606380": { name: "وسام جمال محسن عبد القوي", class: "32", pass: "2140b2" },
+            "120703246": { name: "يوسف عبد الكبير عبدالله قماري", class: "32", pass: "85dae5" },
+            "120303850": { name: "يوسف عبد الواحد احمد الزبط", class: "32", pass: "f7ffe5" },
+            "120472910": { name: "يوسف محمود يوسف عبدالعزيز", class: "32", pass: "08e0c0" },
+            "120703882": { name: "يوسف ناصر احمد المالود", class: "32", pass: "cd2e74" },
+            "121013170": { name: "إبراهيم احمد ابراهيم عبدالله", class: "33", pass: "c2e275" },
+            "120302748": { name: "ابراهيم معاذ ابراهيم السقا", class: "33", pass: "936a05" },
+            "120300826": { name: "احمد احمود حمد العماش", class: "33", pass: "efdde8" },
+            "130124257": { name: "آدم محمد نبيل سيد سلطان", class: "33", pass: "700563" },
+            "121128300": { name: "اسامه عبد الكريم يحي الشماري", class: "33", pass: "8cd4b7" },
+            "120606950": { name: "حمد نواف محمد سعيد", class: "33", pass: "43300a" },
+            "120824540": { name: "حمدان خالد علي الخاوي", class: "33", pass: "be2cff" },
+            "120211955": { name: "خالد وليد محمد الخلاقي", class: "3ع3", pass: "6488ae" },
+            "121207846": { name: "خلیفه نايف محمد مثنی", class: "33", pass: "005fe6" },
+            "120723190": { name: "سلطان شاهباز ارشاد محمد", class: "33", pass: "3726dd" },
+            "120823390": { name: "سلطان علي سالم حميد", class: "3ع3", pass: "1d5d5f" },
+            "111246857": { name: "سلمان احمد عبدالولي الجبل", class: "33", pass: "d247a1" },
+            "121204499": { name: "صقر محمد اسماعيل منصور", class: "33", pass: "9bd99f" },
+            "120702797": { name: "عبدالإله تيسير مرزوق خلف", class: "33", pass: "63716f" },
+            "120205912": { name: "عبد الرحمن محمد محمد النهاري", class: "3ع3", pass: "ece133" },
+            "120506416": { name: "عبد الرحمن واحد بخش عبدالله", class: "3ع3", pass: "24139" },
+            "121107329": { name: "عبد العزيز احمد عايف دهش", class: "33", pass: "01ae89" },
+            "120907895": { name: "عبد العزيز حسن عبده الفقيه", class: "33", pass: "b0df21" },
+            "120801299": { name: "عبد العزيز فهد سعد الدوسري", class: "33", pass: "3e6057" },
+            "120806304": { name: "عبدالله محمد صالح الجهمي", class: "33", pass: "254572" },
+            "120913968": { name: "عبدالله واحد الله عبدالله", class: "33", pass: "20772" },
+            "110619854": { name: "علاو محمد مسعد المريسي", class: "33", pass: "1e10c6" },
+            "120620650": { name: "عمر محمد عزام الصالح", class: "33", pass: "7baa72" },
+            "120103427": { name: "عمر محمد قاسم البريكي", class: "33", pass: "d274e8" },
+            "120706601": { name: "فاضل محمد فاضل علي", class: "33", pass: "614dc6" },
+            "120710854": { name: "فهد مجاهد قسم الله عبد القادر", class: "33", pass: "9ae43b" },
+            "121013189": { name: "فيصل احمد ابراهيم عبدالله", class: "33", pass: "bf25fd" },
+            "121128806": { name: "محمد احمد محجوب محمد", class: "33", pass: "eb407c" },
+            "120903784": { name: "محمد جاسم عدنان السعدي", class: "33", pass: "ae72fb" },
+            "121103927": { name: "محمد عظیم افضل محمد افضل جوهري", class: "33", pass: "552670" },
+            "120404575": { name: "محمد علي فايز الرواحي", class: "33", pass: "21dfd3" },
+            "120915308": { name: "محمد علي محمد ادهام", class: "33", pass: "f854cb" },
+            "120511037": { name: "معاذ سليمان زراق العون", class: "33", pass: "93be66" },
+            "120398605": { name: "نايف محمد احمد حسن", class: "33", pass: "c2c572" },
+            "120603160": { name: "وليد احمد مبارك مجلي", class: "33", pass: "55f6ed" },
+            "120702550": { name: "ابراهيم خليل ابراهيم البنخليل", class: "34", pass: "98ef76" },
+            "120510332": { name: "ابراهيم نور نور مظهر اقبال", class: "34", pass: "29ac49" },
+            "120804018": { name: "أحمد محمد احمد السويدي", class: "34", pass: "768333" },
+            "120104776": { name: "الياس سعد محمد رمضان", class: "34", pass: "71c45e" },
+            "120501619": { name: "ايمن عبدالله محمد دوله", class: "34", pass: "4705c4" },
+            "120404168": { name: "تركي محمد عبد الكريم المطيع", class: "34", pass: "038f4b" },
+            "120459744": { name: "حمد علي يوسف النهام", class: "34", pass: "f029f1" },
+            "121001385": { name: "خالد مسعد سعيد القاضي", class: "34", pass: "1.5E110" },
+            "120104725": { name: "خليفه احمد عوده العنزي", class: "34", pass: "3d88b3" },
+            "120701677": { name: "راشد احمد ساكن الصالح", class: "34", pass: "b54fc6" },
+            "120816369": { name: "راشد توفيق احمد الحداد", class: "34", pass: "8d405e" },
+            "120501260": { name: "ريان خالد محمود جناحي", class: "34", pass: "85f43d" },
+            "120608979": { name: "زكريا ادم حزام المضلع", class: "34", pass: "004ale" },
+            "121008622": { name: "زياد محمد ابراهيم جليل", class: "34", pass: "5b3a8f" },
+            "120809397": { name: "سعود زكريا سلمان حماده", class: "34", pass: "08b5dc" },
+            "120400839": { name: "سلمان محمد عبد اللطيف العلي", class: "34", pass: "cccac8" },
+            "120301105": { name: "سلمان منصور سلمان العبيه", class: "34", pass: "37a945" },
+            "120203251": { name: "سليم محمود سليم خشاشنة", class: "34", pass: "28a830" },
+            "120823713": { name: "صالح محمد صالح الصباحي", class: "34", pass: "1a6740" },
+            "121012484": { name: "عبد الرحمن عماد صبحي عبدالخالق", class: "34", pass: "e7d402" },
+            "111209480": { name: "عبد العزيز سالم صالح الجهمي", class: "34", pass: "ae5df9" },
+            "120719797": { name: "عبد القيوم محمد فاروق اسماعیل", class: "34", pass: "5bf3f3" },
+            "120715830": { name: "عبد اللطيف خليل جلال رند", class: "34", pass: "350552" },
+            "120507080": { name: "عبدالله فهد جارد الجازي", class: "34", pass: "b863ec" },
+            "120609061": { name: "عدنان ابراهيم عدنان الفرحان", class: "34", pass: "4e01b5" },
+            "120506017": { name: "فهد احمد محمد محل", class: "34", pass: "a2415d" },
+            "121104320": { name: "فهد اشرف خليل عبد الرحمن", class: "34", pass: "f25232" },
+            "111207789": { name: "فهد محمد علوي الخوربي", class: "34", pass: "ed91ab" },
+            "120201186": { name: "فيصل حمد عيسى سعيد", class: "34", pass: "d84923" },
+            "120816229": { name: "مجاهد عبده علي طيرم", class: "34", pass: "d7ecce" },
+            "121006271": { name: "محمد عيسى عثمان عثمان", class: "34", pass: "3c1d85" },
+            "120816164": { name: "مصطفى عبد الحكيم محمد محمد", class: "34", pass: "0e9221" },
+            "121104800": { name: "مصطفى محمد ابراهيم البري", class: "34", pass: "6d1e32" },
+            "120207982": { name: "معتصم علي دبش المساعيد", class: "34", pass: "26826" },
+            "120506491": { name: "ناصر حسين حمد النعيمي", class: "34", pass: "486250" },
+            "120500582": { name: "يوسف حسن احمد هلال", class: "34", pass: "82f0e6" },
+            "121019390": { name: "ابراهيم يوسف محسن الهمزه", class: "35", pass: "8808f2" },
+            "120404923": { name: "احمد محمد علي البكري", class: "35", pass: "e9c6e3" },
+            "120303558": { name: "احمد محمد علي منفي", class: "35", pass: "db3966" },
+            "121105326": { name: "بسام فواز علي المسعودي", class: "35", pass: "e12d74" },
+            "120309688": { name: "بلال ايمن خليف الشرعه", class: "35", pass: "a06df5" },
+            "121107590": { name: "تركي عصام محمد البلوشي", class: "35", pass: "3d0dab" },
+            "120614790": { name: "خالد اسعد فرحان الحمد", class: "35", pass: "5b1201" },
+            "120401959": { name: "خليفه ماجد محمد سلطان", class: "35", pass: "905000" },
+            "120597586": { name: "رائد جاسم راشد المحري", class: "35", pass: "47be8e" },
+            "120813238": { name: "سام حسين محمد الحميقاني", class: "35", pass: "445831" },
+            "120215845": { name: "صقر عباد احمد القبيلي", class: "35", pass: "3e872c" },
+            "120313448": { name: "عامر راغب سالم الجوير", class: "35", pass: "28e524" },
+            "120811995": { name: "عبد الرحمن فضل محمد المريسي", class: "35", pass: "c842a4" },
+            "121015017": { name: "عبد السلام عصام عبد السلام المفلحي", class: "35", pass: "c877dd" },
+            "121101703": { name: "عبدالله خالد محمد يوسف", class: "35", pass: "4b4d88" },
+            "121137660": { name: "عبدالله عبدالعزيز علي يوسف", class: "35", pass: "8bfdc0" },
+            "120914433": { name: "عبدالله محمد احمد قمبر", class: "35", pass: "ab59f2" },
+            "080823661": { name: "عبدالله نظر بهادر اسكاني", class: "35", pass: "ee8674" },
+            "120607085": { name: "عثمان الحسن حمادي بومعيزه", class: "35", pass: "811294" },
+            "121010945": { name: "عمار مظهر الدين سراج الدين شيخ", class: "35", pass: "322c20" },
+            "120116073": { name: "مؤيد حامد عبدالله علي", class: "35", pass: "cfdalc" },
+            "110508769": { name: "محمد ابراهيم محمد التميمي", class: "35", pass: "b21b2f" },
+            "111256879": { name: "محمد جابر محمد مصلح", class: "35", pass: "c3b56a" },
+            "120502399": { name: "محمد عبد الحميد محمد الصقعبي", class: "35", pass: "ee913a" },
+            "120916851": { name: "محمود محمد عبد الرحمن ديب", class: "35", pass: "642ea8" },
+            "120817705": { name: "مشعل محمد سمير الطارش", class: "35", pass: "a3244b" },
+            "121140750": { name: "ناصر عادل ناصر الشوذبي", class: "35", pass: "efd734" },
+            "120509873": { name: "هاشم احمد محمد خویله", class: "35", pass: "36fb78" },
+            "120904837": { name: "وليد عبد العزيز المدني الدودي", class: "35", pass: "d6f812" },
+            "120108429": { name: "يوسف احمد فوزي حرب", class: "35", pass: "c2164f" },
+            "120819481": { name: "يوسف سمير ماضي الختاتنه", class: "35", pass: "271088" },
+            "120914360": { name: "يوسف عبد الكريم صلاح سيدم", class: "35", pass: "a1539" },
+            "120506009": { name: "يوسف فيصل يوسف العاثم", class: "35", pass: "840336" },
+            "120602300": { name: "احمد تاج الدين احمد الصيادي", class: "36", pass: "305718" },
+            "120105276": { name: "احمد فهد احمد الجوير", class: "36", pass: "a16765" },
+            "120200651": { name: "احمد فيصل فهد الصبيحات", class: "36", pass: "0e319" },
+            "120207583": { name: "احمد محمد احمد سعید", class: "36", pass: "979726" },
+            "120917335": { name: "احمد نشمي مرفوع خليف", class: "36", pass: "bdce8c" },
+            "121030768": { name: "اسماعيل محمد عكاشه المريسي", class: "36", pass: "4e72f3" },
+            "120402955": { name: "انور حسن بوجمعه حيده", class: "36", pass: "f093cf" },
+            "121019357": { name: "بدر عابد حليم محمد علي", class: "36", pass: "f65bbb" },
+            "120121468": { name: "بدر وجدي توفيق دلاق", class: "36", pass: "a49767" },
+            "121106209": { name: "حسين علي محمد الحسيني", class: "36", pass: "5bab54" },
+            "120910586": { name: "حسين نشات حسين العمري", class: "36", pass: "719db9" },
+            "110411765": { name: "خليفه فهد علي الجعسي", class: "36", pass: "6d26bb" },
+            "120198819": { name: "راجي مامون الزبير احمد", class: "36", pass: "b4a2d0" },
+            "120504952": { name: "راشد صغير راشد جلال", class: "36", pass: "3374cf" },
+            "120405385": { name: "راشد محمد عبد محل السالم", class: "36", pass: "346696" },
+            "120504308": { name: "ريان هيثم محمد الزعبي", class: "36", pass: "27783" },
+            "120817543": { name: "سلطان علي احمد المطوع", class: "36", pass: "c77631" },
+            "120201267": { name: "سلطان فادي موسى الفيحان", class: "36", pass: "9865ff" },
+            "120704412": { name: "سلمان شير احمد لا شاري", class: "36", pass: "fc3cc1" },
+            "120609029": { name: "عبد الرحمن عبد الاله عبد النبي علي", class: "36", pass: "67a9f1" },
+            "121017192": { name: "عبد الرحمن نبيل صالح الحسيني", class: "36", pass: "18513" },
+            "120802511": { name: "عبد الكريم يوسف راشد عبدالله", class: "36", pass: "a3a473" },
+            "120915294": { name: "عبدالله خيام محمد حاجيه", class: "36", pass: "c32e77" },
+            "120200589": { name: "عبدالله صالح خليفه مرزوق", class: "36", pass: "cb7198" },
+            "120402734": { name: "عمار ياسر مصطفى الحمود البشر", class: "36", pass: "dfd725" },
+            "120715821": { name: "مؤيد ناصر عايد العبدالله", class: "36", pass: "cec1c9" },
+            "120205432": { name: "محمد خليفه محمد حمد مرشد", class: "36", pass: "9fa3f6" },
+            "120920549": { name: "محمد عبدالله سعيد العفيري", class: "36", pass: "bf0915" },
+            "120401584": { name: "محمد ممدوح سالم الخلاقي", class: "36", pass: "af0383" },
+            "120106949": { name: "ناصر صالح اعبيد الشرعان", class: "36", pass: "783353" },
+            "121128407": { name: "وليد وضاح علي ناصر الجلال", class: "36", pass: "eb362f" },
+            "110411293": { name: "يحيى عوض زكريا مكي", class: "36", pass: "9317ec" },
+            "121128385": { name: "يوسف انور قاسم حسن", class: "36", pass: "844c96" },
+            "120378248": { name: "يوسف حسن حسنی حسن", class: "36", pass: "0e17c1" },
+            "120615975": { name: "ابراهيم سليمان محمد العثامنه", class: "37", pass: "5555a" },
+            "120303574": { name: "احمد محمد احمد حبيب", class: "37", pass: "8d84dc" },
+            "120403757": { name: "احمد محمد حسین مثنی", class: "37", pass: "20773d" },
+            "120615088": { name: "احمد مروان فتيخ عجاج", class: "37", pass: "33alc1" },
+            "120906902": { name: "أحمد منصور علي الرقيمي", class: "37", pass: "1bf30f" },
+            "120819244": { name: "احمد نواف دعيج ال سنان", class: "37", pass: "04c859" },
+            "121230660": { name: "ايهم ذيب سليم الخزاعله", class: "37", pass: "968521" },
+            "120114488": { name: "باسل محمد ملحم الجابري", class: "37", pass: "9f7c6a" },
+            "120822660": { name: "تركي رايد نصر ناصر", class: "37", pass: "b394c2" },
+            "120117029": { name: "جواد خالد محمد متاينه", class: "37", pass: "aea8fd" },
+            "120540207": { name: "حسن محمد عبد القادر المروني", class: "37", pass: "423d63" },
+            "120801337": { name: "حمد محمد حمد المهندي", class: "37", pass: "9b46cf" },
+            "120915316": { name: "حمد هشام معيوف همیم", class: "37", pass: "91cf86" },
+            "120401061": { name: "خالد احمد طالب المرعي", class: "37", pass: "7d3ceb" },
+            "120913585": { name: "خالد محمد دحان الفاردي", class: "37", pass: "67e8c4" },
+            "120470993": { name: "زيدان ناصر محمد محمد", class: "37", pass: "de18be" },
+            "120611082": { name: "سعود عبد الرحمن شعيب نور", class: "37", pass: "bd61a8" },
+            "120117479": { name: "سعيد أنور أنوار الله", class: "37", pass: "40950" },
+            "120107937": { name: "سلطان نصر سعيد فلاح", class: "37", pass: "a0645b" },
+            "120206510": { name: "شمر عمر عبد الجليل الشميري", class: "37", pass: "57360000" },
+            "121010805": { name: "صالح عبدالله علي العطري", class: "37", pass: "9de030" },
+            "121109631": { name: "عبد العزيز بدر احمد الظاهري", class: "37", pass: "f42157" },
+            "120437074": { name: "عبد العزيز حسين علي العماد", class: "37", pass: "2f00ce" },
+            "120286920": { name: "عبدالله جاسم محمد السعد", class: "37", pass: "1fea56" },
+            "120452340": { name: "عبدالله طارق عبد الرحمن الدوسري", class: "37", pass: "061e9d" },
+            "121120724": { name: "عدنان فايز الله محيت الله فايز محمد", class: "37", pass: "2dc0d1" },
+            "121016234": { name: "عمار علي يحي العماد", class: "37", pass: "0416d1" },
+            "120918030": { name: "عمر محمد عيد فالح", class: "37", pass: "93293" },
+            "120306174": { name: "عيسى راشد . علي", class: "37", pass: "57030" },
+            "121027449": { name: "قيس طارق احمد البيشه", class: "37", pass: "c58f08" },
+            "120303817": { name: "مبارك علي مبارك السندي", class: "37", pass: "029da0" },
+            "121136108": { name: "محمد مراد محمد ابو سليم", class: "37", pass: "afl6a4" },
+            "121025349": { name: "محمد كريم احمد جاسم السالم", class: "37", pass: "f8de62" },
+            "120265567": { name: "مهدي حسين علي السندي", class: "37", pass: "Offb2f" },
+            "120803607": { name: "يوسف احمد يوسف تركي", class: "37", pass: "7d001d" },
+            "120919745": { name: "ابراهيم يوسف عبدالله الحاج علي", class: "38", pass: "2be0b9" },
+            "120615630": { name: "ادم احمد محمود مریز", class: "38", pass: "24ce12" },
+            "120204649": { name: "بسام نبيل محمد عبد الرحمن", class: "38", pass: "dec14a" },
+            "120201844": { name: "جاسم محمد اسماعیل شریده", class: "38", pass: "3a8842" },
+            "120108984": { name: "حسن علي حسن الرويعي", class: "38", pass: "71706" },
+            "121018687": { name: "حسين حمد هرمش ابراهیم", class: "38", pass: "04a6ea" },
+            "100524400": { name: "حمد سليم صالح علوان", class: "38", pass: "075412" },
+            "120903598": { name: "حمزه عبد الحافظ محسن المطري", class: "38", pass: "cac4a0" },
+            "120201194": { name: "خالد حمد عيسى سعيد", class: "38", pass: "02e1e7" },
+            "111204798": { name: "خالد عمر طاهر المضلع", class: "38", pass: "31ad5f" },
+            "121018970": { name: "خالد مشعل صعيجر العويد", class: "38", pass: "0a90ff" },
+            "111236495": { name: "خالد منصور محمد الصعدي", class: "38", pass: "cfeblf" },
+            "120714779": { name: "خالد ياسين محمد العباسي", class: "38", pass: "7e628f" },
+            "120106302": { name: "خليفه صالح احمد العذاب", class: "38", pass: "12d5e3" },
+            "120810352": { name: "سلمان سالم سلمان الرويعي", class: "38", pass: "719d0e" },
+            "120704781": { name: "سلمان يوسف احمد فلامرزي", class: "38", pass: "7a20dd" },
+            "120600536": { name: "سند زهير سلامه الجبور", class: "38", pass: "d62fb6" },
+            "120807866": { name: "عبد الرحمن عبد المجيد جمال نزار", class: "38", pass: "305a44" },
+            "120203286": { name: "عبد الرحمن علي احمد الحمري", class: "38", pass: "9e92ab" },
+            "120101548": { name: "عبدالله جهاد حمد السرديه", class: "38", pass: "121fcd" },
+            "121009157": { name: "عبدالله زيد هلال القطعان", class: "38", pass: "29+2.51E" },
+            "120704757": { name: "عبدالله محمد سعيد الهلالي", class: "38", pass: "210c18" },
+            "121125548": { name: "علي بلال محمد علي", class: "38", pass: "2d77ad" },
+            "121008401": { name: "علي محمود عبد الكريم الاحمد", class: "38", pass: "23d0b4" },
+            "120400677": { name: "عمر عبد العزيز صالح الفقيه", class: "38", pass: "f5bd62" },
+            "121016994": { name: "فهد سرور سلطان شاه تاج محمد", class: "38", pass: "0d0f48" },
+            "120120526": { name: "فهد محمد ناصر المكردي", class: "38", pass: "25243" },
+            "120405172": { name: "كمال طلال كمال محجوب", class: "38", pass: "15dc4f" },
+            "120619385": { name: "ماجد محمد رضا بلوش ابوخير صاحب", class: "38", pass: "13819" },
+            "120117622": { name: "محمد الیاس محمد اكرام فتح", class: "38", pass: "956a4f" },
+            "120303663": { name: "محمد عبد الرحيم صالح الناصري", class: "38", pass: "e761c3" },
+            "121104770": { name: "محمد عثمان باشري باشري", class: "38", pass: "7c8ccf" },
+            "120715163": { name: "محمد فهد محمد السليطي", class: "38", pass: "c7a7de" },
+            "120903644": { name: "ناصر حمد محمد سعید بخش", class: "38", pass: "d18192" },
+            "100611761": { name: "هيثم باسل . المطلق", class: "38", pass: "95fd53" },
+            "121107167": { name: "أحمد رواد جعفر المطوع", class: "39", pass: "2132bd" },
+            "120495759": { name: "احمد عبد السلام صالح العامر", class: "39", pass: "6ce2e0" },
+            "120413833": { name: "اشرف علي احمد النمر", class: "39", pass: "b24elc" },
+            "120511622": { name: "بندر بشير عواد النمر", class: "39", pass: "77f61d" },
+            "120717484": { name: "جبر حمد عبد الرحمن الدوسري", class: "39", pass: "82e394" },
+            "120474611": { name: "حامد عبد الحفيظ رحمت", class: "39", pass: "0a43bc" },
+            "120304376": { name: "حسن مبارك حسن سالم", class: "39", pass: "2bd6d7" },
+            "120104334": { name: "حمد محمد احمد رحمه", class: "39", pass: "85fb9b" },
+            "120402068": { name: "خالد عجيل تايه الحسن", class: "39", pass: "becb9f" },
+            "120404915": { name: "سعود هاني وحيد عبدالله", class: "39", pass: "ae7a9d" },
+            "120402130": { name: "سيف أحمد بابكر محمد", class: "39", pass: "34f47c" },
+            "120112426": { name: "صقر علي عبدالله الدريهم", class: "39", pass: "a4b81a" },
+            "110721942": { name: "ضياء الدين اسامه مطلق الجبور", class: "39", pass: "0f3868" },
+            "120305623": { name: "عبد الرحمن ماجد حمزه بلوشي", class: "39", pass: "6c9d4c" },
+            "130421502": { name: "عبد العزيز محمد محمد الوعيل", class: "39", pass: "a59e55" },
+            "120204835": { name: "عبدالله محمد عبدالله بودهوم", class: "39", pass: "7dc3a9" },
+            "120801183": { name: "عبدالله محمد يوسف الفاو", class: "39", pass: "b1df5a" },
+            "120702568": { name: "علي بسام عبد الحكيم الجلهم", class: "39", pass: "c9499" },
+            "120600919": { name: "علي محمد صالح البكري", class: "39", pass: "520dbd" },
+            "111254507": { name: "عمر محمد منير الشامي", class: "39", pass: "2c4b1d" },
+            "120905680": { name: "عيسى محمد مدسوس العشبان", class: "39", pass: "3ffa4f" },
+            "120409739": { name: "محمد احمد . الشبيب", class: "39", pass: "7aeaff" },
+            "120300842": { name: "محمد اعبيد جاسم دندل", class: "39", pass: "6740000000" },
+            "120819988": { name: "محمد جمال محسن مقبل", class: "39", pass: "695260" },
+            "111276390": { name: "محمد خالد محمد عياش", class: "39", pass: "367684" },
+            "120304953": { name: "محمد سامي حمدي الشرعه", class: "39", pass: "Daa0ac" },
+            "120604019": { name: "محمد عبد الخالق صالح الخلاقي", class: "39", pass: "8f6824" },
+            "120512424": { name: "محمد غیاث فرحان سيف الدين", class: "39", pass: "5c32fe" },
+            "120403790": { name: "محمد يحيى سلمان حماده", class: "39", pass: "687fba" },
+            "110681398": { name: "ناصر ياسر مرزوق رضي", class: "39", pass: "f6d565" },
+            "120116731": { name: "يزن محمد سالم الزبيدي", class: "39", pass: "df7e12" },
+            "120306573": { name: "يوسف حسن علي بوجندل", class: "39", pass: "3e6680" },
+            "120205904": { name: "يوسف سنان ناجي عامر", class: "39", pass: "b423c8" }
+        };
+
+        // خريطة المعالجة الذكية للأرقام التي وردت بصيغة ناقصة أو زائدة في الملف الأصلي
+        const cprAliases = {
+            "11111123941": "111123941",
+            "1111215790": "111215790",
+            "20804018": "120804018",
+            "21230660": "121230660",
+            "20120526": "120120526",
+            "21140750": "121140750",
+            "1221230660": "121230660"
+        };
+
+        // عناصر واجهة المستخدم
+        const searchForm = document.getElementById('searchForm');
+        const cprInput = document.getElementById('cprInput');
+        const errorBox = document.getElementById('errorBox');
+        const errorMessage = document.getElementById('errorMessage');
+        const resultCard = document.getElementById('resultCard');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // دالة تحويل الأرقام العربية الهندية والفارسية إلى أرقام إنجليزية وتنظيف المدخلات
+        function normalizeDigits(str) {
+            const arabicIndic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            const persianIndic = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            
+            return str
+                .split('')
+                .map(char => {
+                    const arIndex = arabicIndic.indexOf(char);
+                    if (arIndex !== -1) return arIndex.toString();
+                    const faIndex = persianIndic.indexOf(char);
+                    if (faIndex !== -1) return faIndex.toString();
+                    return char;
+                })
+                .join('')
+                .replace(/\D/g, ''); // إزالة أي مسافات أو رموز غير رقمية
+        }
+
+        // تنظيف الإدخال مباشرة أثناء الكتابة
+        cprInput.addEventListener('input', function() {
+            const cleaned = normalizeDigits(this.value);
+            if (this.value !== cleaned) {
+                this.value = cleaned;
+            }
+        });
+
+        // معالجة عملية الاستعلام
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // إخفاء الصناديق السابقة
+            errorBox.classList.add('hidden');
+            resultCard.classList.add('hidden');
+
+            const rawInput = cprInput.value.trim();
+            const normalizedCpr = normalizeDigits(rawInput);
+
+            if (!normalizedCpr) {
+                errorMessage.textContent = "يرجى إدخال الرقم الشخصي أولاً قبل الضغط على زر الاستعلام.";
+                errorBox.classList.remove('hidden');
+                cprInput.focus();
+                return;
+            }
+
+            // التحقق من وجود الرقم في القائمة الأساسية أو في قائمة الصيغ البديلة
+            const resolvedCpr = cprAliases[normalizedCpr] || normalizedCpr;
+            const student = studentsDatabase[resolvedCpr];
+
+            if (student) {
+                // تعبئة بيانات الطالب
+                document.getElementById('studentName').textContent = student.name;
+                document.getElementById('studentClassBadge').textContent = `الفرقة: ${student.class}`;
+                document.getElementById('studentUsername').textContent = resolvedCpr;
+                document.getElementById('studentPassword').textContent = student.pass;
+
+                // إعادة تعيين نصوص أزرار النسخ
+                document.getElementById('copyUserFeedback').textContent = "نسخ اسم المستخدم";
+                document.getElementById('copyPassFeedback').textContent = "نسخ كلمة المرور";
+
+                // إظهار بطاقة النتيجة والتمرير إليها بسلاسة
+                resultCard.classList.remove('hidden');
+                resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                // إظهار رسالة الخطأ
+                errorMessage.textContent = "الرقم الشخصي غير صحيح أو غير مسجل، يرجى التأكد والمحاولة مرة أخرى.";
+                errorBox.classList.remove('hidden');
+            }
+        });
+
+        // زر البحث الجديد ومسح الحقل
+        resetBtn.addEventListener('click', function() {
+            cprInput.value = '';
+            resultCard.classList.add('hidden');
+            errorBox.classList.add('hidden');
+            cprInput.focus();
+        });
+
+        // دالة نسخ النص إلى الحافظة بطريقة متوافقة مع جميع المتصفحات والإطارات
+        function copyText(elementId, feedbackId) {
+            const textToCopy = document.getElementById(elementId).textContent.trim();
+            const feedbackEl = document.getElementById(feedbackId);
+            const originalText = feedbackEl.textContent;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                feedbackEl.textContent = "تم النسخ بنجاح ✓";
+                setTimeout(() => {
+                    feedbackEl.textContent = originalText;
+                }, 2000);
+            } catch (err) {
+                feedbackEl.textContent = "تعذر النسخ";
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
