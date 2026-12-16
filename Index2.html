@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة المعتمد للمسائل الشرعية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f8f7f4;
+      color: #1f2937;
+    }
+    .font-amiri {
+      font-family: 'Amiri', serif;
+    }
+    .islamic-pattern {
+      background-color: #0f3d3e;
+      background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- الهيدر -->
+  <header class="islamic-pattern text-white shadow-lg border-b-4 border-amber-500">
+    <div class="max-w-5xl mx-auto px-4 py-7 text-center">
+      <div class="inline-block px-3 py-1 mb-2 text-xs font-semibold tracking-wider text-amber-300 bg-white/10 rounded-full border border-amber-400/30">
+        خدمة الفتاوى والمسائل الشرعية
+      </div>
+      <h1 id="site-title" class="font-amiri text-3xl md:text-4xl font-bold text-white mb-2">
+        منصة المعتمد
+      </h1>
+      <p id="site-subtitle" class="text-teal-100 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+        صفحة تفاعلية للمسائل الشرعية على رأي صاحب المعتمد الشيخ عبدالله الستري (المقلد)
+      </p>
+
+      <!-- أزرار التنقل -->
+      <nav class="mt-6 flex flex-wrap justify-center gap-2">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-amber-500 text-slate-900 shadow transition">
+          الرئيسية والمكتبة
+        </button>
+        <button onclick="switchTab('sheikh')" id="nav-sheikh" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition">
+          بوابة المشايخ (الإجابة)
+        </button>
+        <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition">
+          الإعدادات والتحكم
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8">
+
+    <!-- 1. تبويب الرئيسية والمكتبة -->
+    <section id="tab-home" class="space-y-8">
+      <!-- نموذج إرسال سؤال -->
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8">
+        <div class="flex items-center gap-3 mb-5 border-b border-stone-100 pb-4">
+          <span class="w-10 h-10 rounded-xl bg-teal-900 text-amber-400 flex items-center justify-center font-bold text-lg">؟</span>
+          <div>
+            <h2 class="text-xl font-extrabold text-teal-950">أرسل مسألتك الشرعية</h2>
+            <p class="text-xs text-stone-500">اكتب سؤالك بوضوح وسيتم رفعه للمراجعة وإرسال الجواب إليك عبر الواتساب</p>
+          </div>
+        </div>
+
+        <form id="question-form" onsubmit="handleQuestionSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-bold text-stone-700 mb-1">اسم السائل (اختياري)</label>
+              <input type="text" id="q-name" placeholder="مثال: أبو محمد (أو اتركه فارغاً)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 focus:border-teal-700 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-stone-700 mb-1">رقم الواتساب <span class="text-red-600">*</span></label>
+              <input type="tel" id="q-phone" required placeholder="مثال: 97333000000" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 focus:border-teal-700 outline-none text-sm text-right" />
+              <span class="text-[11px] text-stone-400">مع مفتاح الدولة بدون + أو أصفار في البداية</span>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-stone-700 mb-1">باب المسألة <span class="text-red-600">*</span></label>
+              <select id="q-category" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 focus:border-teal-700 outline-none text-sm bg-white">
+                <option value="العبادات">العبادات (طهارة، صلاة، صيام، حج)</option>
+                <option value="المعاملات">المعاملات المالية والبيوع</option>
+                <option value="الأسرة والأحوال">الأسرة والأحوال الشخصية</option>
+                <option value="مسائل عامة">مسائل شرعية عامة</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-stone-700 mb-1">نص المسألة الشرعية <span class="text-red-600">*</span></label>
+            <textarea id="q-text" rows="4" required placeholder="اكتب تفاصيل مسألتك الشرعية هنا..." class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 focus:border-teal-700 outline-none text-sm leading-relaxed"></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="w-full md:w-auto px-8 py-3 rounded-xl bg-teal-900 hover:bg-teal-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <span>إرسال المسألة الشرعية</span>
+              <span>←</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- مكتبة المسائل المجابة -->
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-stone-100 pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-teal-950">مكتبة المسائل المجابة</h2>
+            <p class="text-xs text-stone-500">تصفح المسائل الشرعية السابقة وإجاباتها المعتمدة</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="search-input" oninput="renderLibrary()" placeholder="ابحث في المسائل والأجوبة..." class="px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-teal-700 outline-none" />
+            <select id="filter-category" onchange="renderLibrary()" class="px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white outline-none">
+              <option value="all">جميع الأبواب</option>
+              <option value="العبادات">العبادات</option>
+              <option value="المعاملات">المعاملات</option>
+              <option value="الأسرة والأحوال">الأسرة والأحوال</option>
+              <option value="مسائل عامة">مسائل عامة</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="library-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- 2. تبويب بوابة المشايخ (الإجابة) -->
+    <section id="tab-sheikh" class="hidden space-y-6">
+      <div id="sheikh-lock" class="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-stone-200 p-8 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-2xl font-bold">🔒</div>
+        <h2 class="text-xl font-extrabold text-teal-950 mb-1">بوابة المشايخ والإجابة</h2>
+        <p class="text-xs text-stone-500 mb-5">يرجى إدخال رمز الدخول المخصص للمشايخ</p>
+        <form onsubmit="unlockPortal(event, 'sheikh')" class="space-y-3">
+          <input type="password" id="sheikh-pass-input" required placeholder="أدخل رمز الدخول" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-center tracking-widest outline-none focus:ring-2 focus:ring-teal-700" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-900 hover:bg-teal-800 text-white font-bold text-sm">دخول</button>
+        </form>
+      </div>
+
+      <div id="sheikh-content" class="hidden space-y-6">
+        <div id="direct-link-box" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold">مسألة واردة عبر الرابط المباشر</span>
+            <span id="dl-category" class="text-xs font-bold text-teal-900 bg-white px-2.5 py-1 rounded-lg border border-amber-200"></span>
+          </div>
+          <div class="text-xs text-stone-600 mb-2">
+            <strong>السائل:</strong> <span id="dl-name"></span> |
+            <strong>واتساب السائل:</strong> <span id="dl-phone" dir="ltr"></span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-amber-200 text-stone-800 text-sm leading-relaxed mb-4 whitespace-pre-line" id="dl-question"></div>
+
+          <label class="block text-sm font-bold text-teal-950 mb-1">الجواب الشرعي المعتمد:</label>
+          <textarea id="dl-answer" rows="4" placeholder="اكتب الجواب الشرعي هنا..." class="w-full p-3.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 outline-none text-sm mb-3 bg-white"></textarea>
+
+          <div class="flex flex-wrap gap-3">
+            <button onclick="approveDirectAnswer()" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow">
+              اعتماد الإجابة وإرسالها لواتساب السائل
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6">
+          <div class="flex items-center justify-between mb-4 border-b border-stone-100 pb-3">
+            <h3 class="text-lg font-extrabold text-teal-950">المسائل المسجلة في هذا المتصفح</h3>
+            <button onclick="lockPortals()" class="text-xs text-red-600 hover:underline font-bold">تسجيل خروج</button>
+          </div>
+          <div id="pending-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. تبويب الإعدادات والتحكم -->
+    <section id="tab-settings" class="hidden">
+      <div id="settings-lock" class="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-stone-200 p-8 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center text-2xl font-bold">⚙️</div>
+        <h2 class="text-xl font-extrabold text-teal-950 mb-1">إعدادات المنصة</h2>
+        <p class="text-xs text-stone-500 mb-5">أدخل رمز الإدارة لتعديل بيانات المنصة والمشايخ والرسائل</p>
+        <form onsubmit="unlockPortal(event, 'settings')" class="space-y-3">
+          <input type="password" id="settings-pass-input" required placeholder="أدخل رمز الدخول" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-center tracking-widest outline-none focus:ring-2 focus:ring-teal-700" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-900 hover:bg-teal-800 text-white font-bold text-sm">دخول للإعدادات</button>
+        </form>
+      </div>
+
+      <div id="settings-content" class="hidden bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-stone-100 pb-4">
+          <h2 class="text-xl font-extrabold text-teal-950">لوحة التحكم والإعدادات</h2>
+          <button onclick="lockPortals()" class="text-xs text-red-600 font-bold hover:underline">قفل الإعدادات</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-stone-700 mb-1">عنوان المنصة</label>
+            <input type="text" id="set-title" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-stone-700 mb-1">رابط المنصة على GitHub Pages</label>
+            <input type="url" id="set-url" dir="ltr" placeholder="https://username.github.io/repo/" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm text-left" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-bold text-stone-700 mb-1">الوصف أسفل العنوان</label>
+            <input type="text" id="set-subtitle" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-stone-700 mb-1">رمز دخول المشايخ والإدارة</label>
+            <input type="text" id="set-password" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+          </div>
+        </div>
+
+        <div class="border-t border-stone-100 pt-4">
+          <h3 class="text-base font-extrabold text-teal-950 mb-2">قائمة المشايخ (تظهر في الإعدادات فقط)</h3>
+          <div id="sheikhs-admin-list" class="space-y-2 mb-3"></div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="new-sheikh-name" placeholder="اسم الشيخ" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="tel" id="new-sheikh-phone" placeholder="رقم الواتساب (مثال: 97333000466)" dir="ltr" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-sm text-right" />
+            <button type="button" onclick="addSheikh()" class="px-4 py-2 rounded-xl bg-teal-800 text-white text-sm font-bold">+ إضافة</button>
+          </div>
+        </div>
+
+        <div class="border-t border-stone-100 pt-4 space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-stone-700 mb-1">قالب رسالة الواتساب المرسلة للشيخ</label>
+            <p class="text-[11px] text-stone-400 mb-1">المتغيرات المتاحة: {name} الاسم، {category} الباب، {question} نص السؤال، {link} رابط الإجابة</p>
+            <textarea id="set-sheikh-tpl" rows="4" class="w-full p-3 rounded-xl border border-stone-300 text-sm"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-stone-700 mb-1">قالب رسالة الواتساب المرسلة للسائل بعد الإجابة</label>
+            <p class="text-[11px] text-stone-400 mb-1">المتغيرات المتاحة: {name} الاسم، {question} السؤال، {answer} الجواب</p>
+            <textarea id="set-user-tpl" rows="4" class="w-full p-3 rounded-xl border border-stone-300 text-sm"></textarea>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button onclick="saveSettings()" class="px-8 py-3 rounded-xl bg-teal-900 hover:bg-teal-800 text-white font-bold text-sm shadow">
+            حفظ جميع الإعدادات
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة التأكيد للسائل (بدون إظهار أسماء/أرقام المشايخ وبدون زر نسخ الرابط) -->
+  <div id="confirm-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 md:p-7 text-center shadow-2xl border border-stone-200">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold">✓</div>
+      <h3 class="text-xl font-extrabold text-teal-950 mb-2">تم تسجيل مسألتك بنجاح!</h3>
+      <p class="text-sm text-stone-600 leading-relaxed bg-stone-50 p-4 rounded-xl border border-stone-200 mb-5">
+        بعد إرسال الرسالة، سيقوم الشيخ بمراجعة المسألة وإرسال الجواب على رقم واتسابك، كما ستُحفظ في المكتبة أدناه.
+      </p>
+      <div class="space-y-2.5">
+        <a id="wa-direct-anchor" href="#" target="_blank" rel="noopener" class="block w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+          متابعة الإرسال عبر واتساب ↗
+        </a>
+        <button onclick="closeConfirmModal()" class="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">
+          إغلاق والعودة للمنصة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-stone-100 border-t border-stone-200 py-5 text-center text-xs text-stone-500">
+    <p id="footer-text">منصة المعتمد للمسائل الشرعية — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script>
+    const DEFAULT_CONFIG = {
+      title: "منصة المعتمد",
+      subtitle: "صفحة تفاعلية للمسائل الشرعية على رأي صاحب المعتمد الشيخ عبدالله الستري (المقلد)",
+      siteUrl: "",
+      password: "1214313",
+      sheikhs: [
+        { name: "الشيخ عبدالله الشيخ منصور الستري", phone: "97333000466" }
+      ],
+      sheikhTemplate: "السلام عليكم ورحمة الله وبركاته سماحة الشيخ،\nوردت مسألة شرعية جديدة عبر منصة المعتمد:\n\n• السائل: {name}\n• الباب: {category}\n• المسألة:\n{question}\n\nللكتابة والرد وإرسال الجواب للسائل مباشرة يرجى الدخول عبر الرابط:\n{link}",
+      userTemplate: "السلام عليكم ورحمة الله وبركاته،\nتمت الإجابة على مسألتكم الشرعية في منصة المعتمد:\n\n• السؤال:\n{question}\n\n• الجواب:\n{answer}\n\nنسأل الله لنا ولكم التوفيق."
+    };
+
+    const SAMPLE_FATWAS = [
+      {
+        id: 1,
+        name: "سائل",
+        category: "العبادات",
+        question: "ما حكم الشك في عدد ركعات الصلاة الرباعية بعد إكمال السجدتين؟",
+        answer: "إذا استقر الشك في الصلاة الرباعية بعد إكمال السجدتين بين الاثنتين والثلاث، يبني على الأكثر (الثلاث) ويتم صلاته ثم يأتي بصلاة الاحتياط ركعة من قيام أو ركعتين من جلوس.",
+        date: "1448/06/10"
+      }
+    ];
+
+    let config = JSON.parse(localStorage.getItem('almuatamad_config')) || DEFAULT_CONFIG;
+    let fatwas = JSON.parse(localStorage.getItem('almuatamad_fatwas')) || SAMPLE_FATWAS;
+    let pending = JSON.parse(localStorage.getItem('almuatamad_pending')) || [];
+    let isUnlocked = false;
+    let directQuestionData = null;
+
+    function utf8ToB64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function b64ToUtf8(b64) {
+      b64 = b64.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function cleanPhone(p) {
+      let cleaned = (p || '').replace(/[^0-9]/g, '');
+      if (cleaned.startsWith('00')) cleaned = cleaned.slice(2);
+      return cleaned;
+    }
+
+    function applyConfigToUI() {
+      document.title = config.title + " للمسائل الشرعية";
+      document.getElementById('site-title').textContent = config.title;
+      document.getElementById('site-subtitle').textContent = config.subtitle;
+      document.getElementById('footer-text').textContent = config.title + " للمسائل الشرعية";
+    }
+
+    function switchTab(tab) {
+      ['home', 'sheikh', 'settings'].forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+        const btn = document.getElementById('nav-' + t);
+        btn.classList.remove('bg-amber-500', 'text-slate-900');
+        btn.classList.add('bg-white/10', 'text-white');
+      });
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      const activeBtn = document.getElementById('nav-' + tab);
+      activeBtn.classList.remove('bg-white/10', 'text-white');
+      activeBtn.classList.add('bg-amber-500', 'text-slate-900');
+
+      if (tab === 'settings' && isUnlocked) loadSettingsForm();
+      if (tab === 'sheikh' && isUnlocked) renderPending();
+    }
+
+    function unlockPortal(e, target) {
+      e.preventDefault();
+      const val = document.getElementById(target + '-pass-input').value;
+      if (val === config.password) {
+        isUnlocked = true;
+        document.getElementById('sheikh-lock').classList.add('hidden');
+        document.getElementById('sheikh-content').classList.remove('hidden');
+        document.getElementById('settings-lock').classList.add('hidden');
+        document.getElementById('settings-content').classList.remove('hidden');
+        loadSettingsForm();
+        renderPending();
+      } else {
+        alert('رمز الدخول غير صحيح');
+      }
+    }
+
+    function lockPortals() {
+      isUnlocked = false;
+      ['sheikh', 'settings'].forEach(t => {
+        document.getElementById(t + '-lock').classList.remove('hidden');
+        document.getElementById(t + '-content').classList.add('hidden');
+        document.getElementById(t + '-pass-input').value = '';
+      });
+    }
+
+    function handleQuestionSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('q-name').value.trim() || 'سائل';
+      const phone = cleanPhone(document.getElementById('q-phone').value);
+      const category = document.getElementById('q-category').value;
+      const question = document.getElementById('q-text').value.trim();
+
+      const item = {
+        id: Date.now(),
+        name,
+        phone,
+        category,
+        question,
+        date: new Date().toLocaleDateString('ar-BH')
+      };
+
+      pending.unshift(item);
+      localStorage.setItem('almuatamad_pending', JSON.stringify(pending));
+
+      const baseUrl = (config.siteUrl && config.siteUrl.trim())
+        ? config.siteUrl.trim().split('#')[0]
+        : window.location.href.split('#')[0];
+
+      const encoded = utf8ToB64(JSON.stringify({ n: name, p: phone, c: category, q: question }));
+      const replyLink = `${baseUrl}#reply=${encoded}`;
+
+      const msg = config.sheikhTemplate
+        .replace('{name}', name)
+        .replace('{category}', category)
+        .replace('{question}', question)
+        .replace('{link}', replyLink);
+
+      const targetSheikh = config.sheikhs[0] || { phone: '97333000466' };
+      const waUrl = `https://wa.me/${cleanPhone(targetSheikh.phone)}?text=${encodeURIComponent(msg)}`;
+
+      document.getElementById('wa-direct-anchor').href = waUrl;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      document.getElementById('question-form').reset();
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function checkDirectReplyHash() {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#reply=')) {
+        try {
+          const raw = hash.replace('#reply=', '');
+          const data = JSON.parse(b64ToUtf8(raw));
+          directQuestionData = {
+            name: data.n || 'سائل',
+            phone: data.p || '',
+            category: data.c || 'مسائل عامة',
+            question: data.q || ''
+          };
+          document.getElementById('dl-name').textContent = directQuestionData.name;
+          document.getElementById('dl-phone').textContent = directQuestionData.phone;
+          document.getElementById('dl-category').textContent = directQuestionData.category;
+          document.getElementById('dl-question').textContent = directQuestionData.question;
+          document.getElementById('direct-link-box').classList.remove('hidden');
+          switchTab('sheikh');
+        } catch (err) {
+          console.error('Invalid reply link', err);
+        }
+      }
+    }
+
+    function approveDirectAnswer() {
+      if (!directQuestionData) return;
+      const answer = document.getElementById('dl-answer').value.trim();
+      if (!answer) {
+        alert('يرجى كتابة الجواب الشرعي أولاً');
+        return;
+      }
+
+      fatwas.unshift({
+        id: Date.now(),
+        name: directQuestionData.name,
+        category: directQuestionData.category,
+        question: directQuestionData.question,
+        answer,
+        date: new Date().toLocaleDateString('ar-BH')
+      });
+      localStorage.setItem('almuatamad_fatwas', JSON.stringify(fatwas));
+      renderLibrary();
+
+      const userMsg = config.userTemplate
+        .replace('{name}', directQuestionData.name)
+        .replace('{question}', directQuestionData.question)
+        .replace('{answer}', answer);
+
+      const waUserUrl = `https://wa.me/${cleanPhone(directQuestionData.phone)}?text=${encodeURIComponent(userMsg)}`;
+      document.getElementById('direct-link-box').classList.add('hidden');
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      window.open(waUserUrl, '_blank');
+    }
+
+    function renderLibrary() {
+      const list = document.getElementById('library-list');
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const cat = document.getElementById('filter-category').value;
+
+      const filtered = fatwas.filter(f => {
+        const matchCat = cat === 'all' || f.category === cat;
+        const matchText = !query || f.question.toLowerCase().includes(query) || f.answer.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<p class="text-center text-stone-400 py-8 text-sm">لا توجد مسائل مطابقة للبحث حالياً.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(f => `
+        <article class="p-5 rounded-xl border border-stone-200 bg-stone-50/60 hover:border-teal-700/40 transition">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-teal-900/10 text-teal-900 text-xs font-bold">${f.category}</span>
+            <span class="text-[11px] text-stone-400">${f.date || ''}</span>
+          </div>
+          <h3 class="font-bold text-stone-900 text-base mb-2 leading-relaxed">س: ${f.question}</h3>
+          <div class="bg-white p-4 rounded-xl border border-stone-200/80 text-stone-700 text-sm leading-relaxed whitespace-pre-line">
+            <strong class="text-teal-900">الجواب:</strong> ${f.answer}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPending() {
+      const box = document.getElementById('pending-list');
+      if (!pending.length) {
+        box.innerHTML = `<p class="text-sm text-stone-400 text-center py-4">لا توجد مسائل معلقة في سجل هذا المتصفح.</p>`;
+        return;
+      }
+      box.innerHTML = pending.map((p, idx) => `
+        <div class="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-3">
+          <div class="flex justify-between text-xs text-stone-500">
+            <span><strong>السائل:</strong> ${p.name} (${p.phone})</span>
+            <span>${p.category}</span>
+          </div>
+          <p class="text-sm font-bold text-stone-800">${p.question}</p>
+          <textarea id="ans-${idx}" rows="3" placeholder="اكتب الجواب هنا..." class="w-full p-3 rounded-xl border border-stone-300 text-sm bg-white"></textarea>
+          <button onclick="answerPending(${idx})" class="px-5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">اعتماد وإرسال للسائل</button>
+        </div>
+      `).join('');
+    }
+
+    function answerPending(idx) {
+      const item = pending[idx];
+      const answer = document.getElementById('ans-' + idx).value.trim();
+      if (!answer) return alert('يرجى كتابة الجواب أولاً');
+
+      fatwas.unshift({
+        id: Date.now(),
+        name: item.name,
+        category: item.category,
+        question: item.question,
+        answer,
+        date: item.date
+      });
+      pending.splice(idx, 1);
+      localStorage.setItem('almuatamad_fatwas', JSON.stringify(fatwas));
+      localStorage.setItem('almuatamad_pending', JSON.stringify(pending));
+      renderLibrary();
+      renderPending();
+
+      const userMsg = config.userTemplate
+        .replace('{name}', item.name)
+        .replace('{question}', item.question)
+        .replace('{answer}', answer);
+      window.open(`https://wa.me/${cleanPhone(item.phone)}?text=${encodeURIComponent(userMsg)}`, '_blank');
+    }
+
+    function loadSettingsForm() {
+      document.getElementById('set-title').value = config.title;
+      document.getElementById('set-subtitle').value = config.subtitle;
+      document.getElementById('set-url').value = config.siteUrl || '';
+      document.getElementById('set-password').value = config.password;
+      document.getElementById('set-sheikh-tpl').value = config.sheikhTemplate;
+      document.getElementById('set-user-tpl').value = config.userTemplate;
+      renderSheikhsAdmin();
+    }
+
+    function renderSheikhsAdmin() {
+      const list = document.getElementById('sheikhs-admin-list');
+      list.innerHTML = config.sheikhs.map((s, i) => `
+        <div class="flex items-center justify-between bg-stone-50 px-3.5 py-2 rounded-xl border border-stone-200 text-sm">
+          <span><strong>${s.name}</strong> — <span dir="ltr">${s.phone}</span></span>
+          ${config.sheikhs.length > 1 ? `<button onclick="removeSheikh(${i})" class="text-red-600 text-xs font-bold">حذف</button>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function addSheikh() {
+      const name = document.getElementById('new-sheikh-name').value.trim();
+      const phone = cleanPhone(document.getElementById('new-sheikh-phone').value);
+      if (!name || !phone) return alert('أدخل اسم الشيخ ورقم الواتساب');
+      config.sheikhs.push({ name, phone });
+      document.getElementById('new-sheikh-name').value = '';
+      document.getElementById('new-sheikh-phone').value = '';
+      renderSheikhsAdmin();
+    }
+
+    function removeSheikh(i) {
+      config.sheikhs.splice(i, 1);
+      renderSheikhsAdmin();
+    }
+
+    function saveSettings() {
+      config.title = document.getElementById('set-title').value.trim() || DEFAULT_CONFIG.title;
+      config.subtitle = document.getElementById('set-subtitle').value.trim();
+      config.siteUrl = document.getElementById('set-url').value.trim();
+      config.password = document.getElementById('set-password').value.trim() || '1214313';
+      config.sheikhTemplate = document.getElementById('set-sheikh-tpl').value;
+      config.userTemplate = document.getElementById('set-user-tpl').value;
+      localStorage.setItem('almuatamad_config', JSON.stringify(config));
+      applyConfigToUI();
+      alert('تم حفظ الإعدادات بنجاح!');
+    }
+
+    applyConfigToUI();
+    renderLibrary();
+    checkDirectReplyHash();
+  </script>
+</body>
+</html>
