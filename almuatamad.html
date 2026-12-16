@@ -241,7 +241,7 @@
           <div class="flex items-center justify-between mb-4 border-b border-stone-100 pb-3">
             <div>
               <h3 class="text-lg font-extrabold text-teal-950">المسائل الواردة للمراجعة والإجابة</h3>
-              <p class="text-xs text-stone-500">عند اعتماد الجواب يُرسل فوراً إلى حساب السائل ويُضاف إلى المكتبة العامة</p>
+              <p class="text-xs text-stone-500">تُحدّد المسألة حسب الدور الدوري للشيخ التالي ويمكن لأي شيخ متفرغ اعتماد الجواب</p>
             </div>
             <div class="flex items-center gap-3">
               <button onclick="loadPendingFromCloud()" class="text-xs text-teal-800 hover:underline font-bold">تحديث ↻</button>
@@ -258,7 +258,7 @@
       <div id="settings-lock" class="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-stone-200 p-8 text-center">
         <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center text-2xl font-bold">⚙️</div>
         <h2 class="text-xl font-extrabold text-teal-950 mb-1">إعدادات المنصة</h2>
-        <p class="text-xs text-stone-500 mb-5">أدخل رمز الإدارة لتعديل بيانات المنصة وإدارة المكتبة</p>
+        <p class="text-xs text-stone-500 mb-5">أدخل رمز الإدارة لتعديل بيانات المنصة وإدارة المشايخ والمكتبة</p>
         <form onsubmit="unlockPortal(event, 'settings')" class="space-y-3">
           <input type="password" id="settings-pass-input" required placeholder="أدخل رمز الدخول" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-center tracking-widest outline-none focus:ring-2 focus:ring-teal-700" />
           <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-900 hover:bg-teal-800 text-white font-bold text-sm">دخول للإعدادات</button>
@@ -289,13 +289,26 @@
             <input type="text" id="set-password" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
           </div>
           <div>
-            <label class="block text-sm font-bold text-stone-700 mb-1">رابط Webhook خلفي لإشعار الشيخ (اختياري)</label>
+            <label class="block text-sm font-bold text-stone-700 mb-1">رابط Webhook خلفي لإشعار الشيخ التالي (اختياري)</label>
             <input type="url" id="set-webhook" dir="ltr" placeholder="https://hook.eu2.make.com/..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm text-left" />
-            <span class="text-[11px] text-stone-400">يُرسل إشعاراً صامتاً في الخلفية عند وصول مسألة دون فتح واتساب عند السائل</span>
           </div>
         </div>
 
-        <div class="pt-2">
+        <!-- ترتيب المشايخ للتوزيع الدوري -->
+        <div class="border-t border-stone-200 pt-6 space-y-3">
+          <div>
+            <h3 class="text-base font-extrabold text-teal-950">ترتيب المشايخ في التوزيع الدوري</h3>
+            <p class="text-xs text-stone-500">تُوزّع المسائل بالترتيب (الأول، ثم الثاني، ثم الثالث، ثم تعود للأول) مع إبقاء الرد متاحاً لأي شيخ متفرغ</p>
+          </div>
+          <div id="sheikhs-admin-list" class="space-y-2"></div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="new-sheikh-name" placeholder="اسم الشيخ (مثال: الشيخ الثاني)" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+            <input type="tel" id="new-sheikh-phone" placeholder="رقم التنبيه / الواتساب (مثال: 97333000466)" dir="ltr" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-sm text-right" />
+            <button type="button" onclick="addSheikh()" class="px-4 py-2 rounded-xl bg-teal-800 text-white text-sm font-bold">+ إضافة</button>
+          </div>
+        </div>
+
+        <div class="pt-1">
           <button onclick="saveSettings()" class="px-8 py-3 rounded-xl bg-teal-900 hover:bg-teal-800 text-white font-bold text-sm shadow">
             حفظ جميع الإعدادات
           </button>
@@ -379,7 +392,11 @@
       subtitle: "صفحة تفاعلية للمسائل الشرعية على رأي صاحب المعتمد الشيخ عبدالله الستري (المقلد)",
       siteUrl: window.location.origin + window.location.pathname,
       password: "1214313",
-      webhookUrl: ""
+      webhookUrl: "",
+      nextSheikhIndex: 0,
+      sheikhs: [
+        { name: "الشيخ عبدالله الشيخ منصور الستري", phone: "97333000466" }
+      ]
     };
 
     const SAMPLE_FATWAS = [
@@ -395,6 +412,9 @@
     ];
 
     let config = JSON.parse(localStorage.getItem('almuatamad_config')) || DEFAULT_CONFIG;
+    if (!config.sheikhs || !config.sheikhs.length) config.sheikhs = [...DEFAULT_CONFIG.sheikhs];
+    if (typeof config.nextSheikhIndex !== 'number') config.nextSheikhIndex = 0;
+
     let fatwas = [];
     let pendingItems = [];
     let isUnlocked = false;
@@ -407,12 +427,32 @@
       el.innerHTML = `<span class="w-2 h-2 rounded-full ${ok ? 'bg-emerald-400' : 'bg-amber-400'}"></span><span>${text}</span>`;
     }
 
+    function normalizePhone(raw) {
+      let digits = (raw || '').replace(/[^0-9]/g, '');
+      if (digits.startsWith('00')) digits = digits.slice(2);
+      if (digits.length === 8) digits = '973' + digits;
+      return digits;
+    }
+
     function buildSheikhPortalUrl() {
       const rawUrl = (config.siteUrl && config.siteUrl.trim())
         ? config.siteUrl.trim()
         : (window.location.origin + window.location.pathname);
       const cleanUrl = rawUrl.split('#')[0].split('?')[0];
       return `${cleanUrl}?tab=sheikh`;
+    }
+
+    function pickNextSheikh() {
+      const list = config.sheikhs && config.sheikhs.length ? config.sheikhs : DEFAULT_CONFIG.sheikhs;
+      const idx = ((config.nextSheikhIndex || 0) % list.length + list.length) % list.length;
+      const chosen = list[idx];
+      config.nextSheikhIndex = (idx + 1) % list.length;
+      localStorage.setItem('almuatamad_config', JSON.stringify(config));
+      return {
+        index: idx,
+        name: chosen.name,
+        phone: normalizePhone(chosen.phone)
+      };
     }
 
     async function notifyBackgroundWebhook(payload) {
@@ -528,6 +568,7 @@
       }
       if (tab === 'settings' && isUnlocked) {
         loadSettingsForm();
+        renderSheikhsAdmin();
         renderLibraryAdminList();
       }
       if (tab === 'sheikh' && isUnlocked) loadPendingFromCloud();
@@ -543,6 +584,7 @@
         document.getElementById('settings-lock').classList.add('hidden');
         document.getElementById('settings-content').classList.remove('hidden');
         loadSettingsForm();
+        renderSheikhsAdmin();
         renderLibraryAdminList();
         loadPendingFromCloud();
       } else {
@@ -576,6 +618,7 @@
       const question = document.getElementById('q-text').value.trim();
       const createdAt = Date.now();
       const dateStr = new Date().toLocaleDateString('ar-BH');
+      const assignedSheikh = pickNextSheikh();
 
       try {
         const pinHash = await hashPin(pin);
@@ -587,6 +630,9 @@
           question,
           answer: "",
           status: "pending",
+          assignedSheikhIndex: assignedSheikh.index,
+          assignedSheikhName: assignedSheikh.name,
+          assignedSheikhPhone: assignedSheikh.phone,
           createdAt,
           date: dateStr
         });
@@ -602,6 +648,7 @@
           question,
           answer: "",
           status: "pending",
+          assignedSheikhName: assignedSheikh.name,
           createdAt,
           date: dateStr
         }]);
@@ -612,7 +659,9 @@
           accountName: name,
           category,
           question,
-          date: dateStr
+          date: dateStr,
+          targetSheikhName: assignedSheikh.name,
+          targetSheikhPhone: assignedSheikh.phone
         });
 
         lastSubmittedAcc = { name, pin };
@@ -875,8 +924,8 @@
 
         box.innerHTML = pendingItems.map((p, idx) => `
           <div class="p-4 rounded-xl border border-stone-200 bg-stone-50 space-y-3">
-            <div class="flex justify-between text-xs text-stone-500">
-              <span><strong>حساب السائل:</strong> ${p.accountName || 'سائل'}</span>
+            <div class="flex flex-wrap justify-between gap-2 text-xs text-stone-500">
+              <span><strong>حساب السائل:</strong> ${p.accountName || 'سائل'} — <strong class="text-teal-900">الدور:</strong> ${p.assignedSheikhName || 'متاح للرد'}</span>
               <span>${p.category} — ${p.date || ''}</span>
             </div>
             <p class="text-sm font-bold text-stone-800 leading-relaxed">${p.question}</p>
@@ -951,6 +1000,32 @@
       document.getElementById('set-password').value = config.password;
       document.getElementById('set-webhook').value = config.webhookUrl || '';
     }
+
+    function renderSheikhsAdmin() {
+      const list = document.getElementById('sheikhs-admin-list');
+      list.innerHTML = config.sheikhs.map((s, i) => `
+        <div class="flex items-center justify-between bg-stone-50 px-3.5 py-2 rounded-xl border border-stone-200 text-sm">
+          <span><strong>#${i + 1} — ${s.name}</strong> — <span dir="ltr">${s.phone}</span></span>
+          ${config.sheikhs.length > 1 ? `<button type="button" onclick="removeSheikh(${i})" class="text-red-600 text-xs font-bold">حذف</button>` : ''}
+        </div>
+      `).join('');
+    }
+
+    window.addSheikh = function() {
+      const name = document.getElementById('new-sheikh-name').value.trim();
+      const phone = normalizePhone(document.getElementById('new-sheikh-phone').value);
+      if (!name) return alert('أدخل اسم الشيخ');
+      config.sheikhs.push({ name, phone });
+      document.getElementById('new-sheikh-name').value = '';
+      document.getElementById('new-sheikh-phone').value = '';
+      renderSheikhsAdmin();
+    };
+
+    window.removeSheikh = function(i) {
+      config.sheikhs.splice(i, 1);
+      config.nextSheikhIndex = 0;
+      renderSheikhsAdmin();
+    };
 
     window.saveSettings = function() {
       config.title = document.getElementById('set-title').value.trim() || DEFAULT_CONFIG.title;
