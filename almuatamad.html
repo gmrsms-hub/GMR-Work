@@ -13,6 +13,7 @@
       font-family: 'Tajawal', sans-serif;
       background-color: #f8f7f4;
       color: #1f2937;
+      scroll-behavior: smooth;
     }
     .font-amiri {
       font-family: 'Amiri', serif;
@@ -66,36 +67,79 @@
 
     <!-- 1. تبويب الرئيسية والمكتبة -->
     <section id="tab-home" class="space-y-8">
-      <!-- نموذج إرسال سؤال -->
-      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8">
-        <div class="flex items-center gap-3 mb-5 border-b border-stone-100 pb-4">
-          <span class="w-10 h-10 rounded-xl bg-teal-900 text-amber-400 flex items-center justify-center font-bold text-lg">؟</span>
-          <div>
-            <h2 class="text-xl font-extrabold text-teal-950">أرسل مسألتك الشرعية</h2>
-            <p class="text-xs text-stone-500">سجّل باسم ورمز متابعة لتصلك الإجابة داخل حسابك في المنصة وتُدرج في المكتبة بعد الاعتماد</p>
+
+      <!-- المرحلة الأولى: إدخال اسم السائل ورمز المتابعة فقط + زر المتابعة -->
+      <div id="step-identity-card" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-stone-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-teal-900 text-amber-400 flex items-center justify-center font-bold text-lg">1</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-teal-950">بيانات حساب السائل للمتابعة</h2>
+              <p class="text-xs text-stone-500">أدخل اسمك ورمز المتابعة أولاً، ثم انتقل لكتابة المسألة وإرسالها</p>
+            </div>
+          </div>
+          <a href="#fatwas-library-section" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/70 text-xs font-bold transition">
+            <span>📚 قراءة الفتاوى المجابة</span>
+            <span>↓</span>
+          </a>
+        </div>
+
+        <form onsubmit="proceedToQuestionStep(event)" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold text-stone-700 mb-1">اسم السائل <span class="text-red-600">*</span></label>
+              <input type="text" id="q-name" required placeholder="مثال: أبو محمد" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 focus:border-teal-700 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-stone-700 mb-1">رمز المتابعة <span class="text-red-600">*</span></label>
+              <input type="text" id="q-pin" required minlength="4" maxlength="20" placeholder="مثال: 7741" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 focus:border-teal-700 outline-none text-sm" />
+              <span class="text-[11px] text-stone-400">تستخدم هذا الاسم والرمز لاحقاً لفتح حسابك ومتابعة الإجابة</span>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button type="submit" class="w-full md:w-auto px-8 py-3 rounded-xl bg-teal-900 hover:bg-teal-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <span>متابعة إلى كتابة المسألة</span>
+              <span>←</span>
+            </button>
+            <a href="#fatwas-library-section" class="text-xs font-bold text-teal-800 hover:underline">
+              الاطلاع على الفتاوى المجابة السابقة قبل إرسال سؤالك
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- المرحلة الثانية: كتابة المسألة وإرسالها -->
+      <div id="step-question-card" class="hidden bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-stone-100 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center font-bold text-lg">2</span>
+            <div>
+              <h2 class="text-xl font-extrabold text-teal-950">كتابة المسألة الشرعية وإرسالها</h2>
+              <p class="text-xs text-stone-500">
+                الحساب: <strong id="summary-q-name" class="text-teal-900"></strong> — رمز المتابعة: <strong id="summary-q-pin" class="text-teal-900"></strong>
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="backToIdentityStep()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition">
+              ✎ تعديل الاسم أو الرمز
+            </button>
+            <a href="#fatwas-library-section" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/70 text-xs font-bold transition">
+              📚 الفتاوى المجابة ↓
+            </a>
           </div>
         </div>
 
         <form id="question-form" onsubmit="handleQuestionSubmit(event)" class="space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-sm font-bold text-stone-700 mb-1">اسم الحساب / السائل <span class="text-red-600">*</span></label>
-              <input type="text" id="q-name" required placeholder="مثال: أبو محمد" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 focus:border-teal-700 outline-none text-sm" />
-            </div>
-            <div>
-              <label class="block text-sm font-bold text-stone-700 mb-1">رمز المتابعة الخاص بك <span class="text-red-600">*</span></label>
-              <input type="text" id="q-pin" required minlength="4" maxlength="20" placeholder="مثال: 7741" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 focus:border-teal-700 outline-none text-sm" />
-              <span class="text-[11px] text-stone-400">احفظ الاسم والرمز لتفتح حسابك وتتابع الرد لاحقاً</span>
-            </div>
-            <div>
-              <label class="block text-sm font-bold text-stone-700 mb-1">باب المسألة <span class="text-red-600">*</span></label>
-              <select id="q-category" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 focus:border-teal-700 outline-none text-sm bg-white">
-                <option value="العبادات">العبادات (طهارة، صلاة، صيام، حج)</option>
-                <option value="المعاملات">المعاملات المالية والبيوع</option>
-                <option value="الأسرة والأحوال">الأسرة والأحوال الشخصية</option>
-                <option value="مسائل عامة">مسائل شرعية عامة</option>
-              </select>
-            </div>
+          <div>
+            <label class="block text-sm font-bold text-stone-700 mb-1">باب المسألة <span class="text-red-600">*</span></label>
+            <select id="q-category" class="w-full md:w-1/2 px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 focus:border-teal-700 outline-none text-sm bg-white">
+              <option value="العبادات">العبادات (طهارة، صلاة، صيام، حج)</option>
+              <option value="المعاملات">المعاملات المالية والبيوع</option>
+              <option value="الأسرة والأحوال">الأسرة والأحوال الشخصية</option>
+              <option value="مسائل عامة">مسائل شرعية عامة</option>
+            </select>
           </div>
 
           <div>
@@ -112,12 +156,12 @@
         </form>
       </div>
 
-      <!-- مكتبة المسائل المجابة -->
-      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8">
+      <!-- مكتبة المسائل المجابة (الفتاوى السابقة) -->
+      <div id="fatwas-library-section" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-stone-100 pb-4">
           <div>
-            <h2 class="text-xl font-extrabold text-teal-950">مكتبة المسائل المجابة</h2>
-            <p class="text-xs text-stone-500">تصفح المسائل الشرعية السابقة وإجاباتها المعتمدة</p>
+            <h2 class="text-xl font-extrabold text-teal-950">مكتبة الفتاوى والمسائل المجابة</h2>
+            <p class="text-xs text-stone-500">تصفح الفتاوى والمسائل الشرعية السابقة وإجاباتها المعتمدة</p>
           </div>
           <div class="flex flex-col sm:flex-row gap-2">
             <input type="text" id="search-input" oninput="renderLibrary()" placeholder="ابحث في المسائل والأجوبة..." class="px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-teal-700 outline-none" />
@@ -299,11 +343,9 @@
       doc,
       updateDoc,
       query,
-      where,
-      orderBy
+      where
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // إعدادات مشروع Firebase الخاص بك
     const firebaseConfig = {
       apiKey: "AIzaSyCYj4UR6QpLXXBSDuQSgDsdCMDKaw1XtoM",
       authDomain: "almuatamad-platform.firebaseapp.com",
@@ -343,6 +385,7 @@
     let isUnlocked = false;
     let currentAccount = JSON.parse(sessionStorage.getItem('almuatamad_user_acc')) || null;
     let lastSubmittedAcc = null;
+    let verifiedIdentity = null;
 
     function setDbStatus(ok, text) {
       const el = document.getElementById('db-status');
@@ -361,6 +404,28 @@
       document.getElementById('site-subtitle').textContent = config.subtitle;
       document.getElementById('footer-text').textContent = config.title + " للمسائل الشرعية";
     }
+
+    window.proceedToQuestionStep = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('q-name').value.trim();
+      const pin = document.getElementById('q-pin').value.trim();
+      if (!name || pin.length < 4) {
+        alert('يرجى إدخال اسم السائل ورمز المتابعة (4 أحرف أو أرقام على الأقل).');
+        return;
+      }
+      verifiedIdentity = { name, pin };
+      document.getElementById('summary-q-name').textContent = name;
+      document.getElementById('summary-q-pin').textContent = pin;
+      document.getElementById('step-identity-card').classList.add('hidden');
+      document.getElementById('step-question-card').classList.remove('hidden');
+      document.getElementById('q-text').focus();
+    };
+
+    window.backToIdentityStep = function() {
+      document.getElementById('step-question-card').classList.add('hidden');
+      document.getElementById('step-identity-card').classList.remove('hidden');
+      document.getElementById('q-name').focus();
+    };
 
     window.switchTab = function(tab) {
       ['home', 'account', 'sheikh', 'settings'].forEach(t => {
@@ -410,12 +475,17 @@
 
     window.handleQuestionSubmit = async function(e) {
       e.preventDefault();
+      if (!verifiedIdentity) {
+        backToIdentityStep();
+        return;
+      }
+
       const btn = document.getElementById('submit-q-btn');
       btn.disabled = true;
       btn.innerHTML = '<span>جاري الإرسال إلى قاعدة البيانات...</span>';
 
-      const name = document.getElementById('q-name').value.trim();
-      const pin = document.getElementById('q-pin').value.trim();
+      const name = verifiedIdentity.name;
+      const pin = verifiedIdentity.pin;
       const category = document.getElementById('q-category').value;
       const question = document.getElementById('q-text').value.trim();
 
@@ -443,7 +513,8 @@
         modal.classList.remove('hidden');
         modal.classList.add('flex');
 
-        document.getElementById('question-form').reset();
+        document.getElementById('q-text').value = '';
+        backToIdentityStep();
         setDbStatus(true, 'متصل بقاعدة بيانات Firestore');
       } catch (err) {
         console.error(err);
@@ -705,4 +776,3 @@
   </script>
 </body>
 </html>
-
