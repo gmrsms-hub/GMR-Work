@@ -278,7 +278,7 @@
           </div>
           <div>
             <label class="block text-sm font-bold text-stone-700 mb-1">رابط المنصة على GitHub Pages</label>
-            <input type="url" id="set-url" dir="ltr" placeholder="https://username.github.io/repo/almuatamad.html" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm text-left" />
+            <input type="url" id="set-url" dir="ltr" placeholder="https://gmrsms-hub.github.io/GMR-Work/almuatamad.html" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm text-left" />
           </div>
           <div class="md:col-span-2">
             <label class="block text-sm font-bold text-stone-700 mb-1">الوصف أسفل العنوان</label>
@@ -310,19 +310,22 @@
 
   </main>
 
-  <!-- نافذة تأكيد تسجيل المسألة في حساب السائل -->
+  <!-- نافذة تأكيد تسجيل المسألة + إشعار واتساب الشيخ -->
   <div id="confirm-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 md:p-7 text-center shadow-2xl border border-stone-200">
       <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold">✓</div>
       <h3 class="text-xl font-extrabold text-teal-950 mb-2">تم إرسال مسألتك إلى حسابك!</h3>
       <p class="text-sm text-stone-600 leading-relaxed bg-stone-50 p-4 rounded-xl border border-stone-200 mb-4">
-        حُفظت مسألتك في قاعدة البيانات باسم <strong id="modal-acc-name" class="text-teal-900"></strong> ورمز المتابعة <strong id="modal-acc-pin" class="text-teal-900"></strong>. ستصلك الإجابة داخل حسابك فور اعتمادها، كما ستُنشر في المكتبة.
+        حُفظت مسألتك في قاعدة البيانات باسم <strong id="modal-acc-name" class="text-teal-900"></strong> ورمز المتابعة <strong id="modal-acc-pin" class="text-teal-900"></strong>. ويمكنك أيضاً إشعار الشيخ مباشرة عبر الواتساب الآن:
       </p>
       <div class="space-y-2.5">
-        <button onclick="openSubmittedInAccount()" class="block w-full py-3 rounded-xl bg-teal-900 hover:bg-teal-800 text-white font-bold text-sm shadow transition">
+        <a id="whatsapp-sheikh-link" href="#" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+          إرسال إشعار المسألة إلى واتساب الشيخ 💬
+        </a>
+        <button onclick="openSubmittedInAccount()" class="block w-full py-2.5 rounded-xl bg-teal-900 hover:bg-teal-800 text-white font-bold text-sm shadow transition">
           الذهاب إلى حسابي لمتابعة المسألة
         </button>
-        <button onclick="closeConfirmModal()" class="w-full py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">
+        <button onclick="closeConfirmModal()" class="w-full py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs transition">
           إغلاق والعودة للمنصة
         </button>
       </div>
@@ -361,7 +364,7 @@
     const DEFAULT_CONFIG = {
       title: "منصة المعتمد",
       subtitle: "صفحة تفاعلية للمسائل الشرعية على رأي صاحب المعتمد الشيخ عبدالله الستري (المقلد)",
-      siteUrl: "",
+      siteUrl: window.location.href,
       password: "1214313",
       sheikhs: [
         { name: "الشيخ عبدالله الشيخ منصور الستري", phone: "97333000466" }
@@ -380,6 +383,8 @@
     ];
 
     let config = JSON.parse(localStorage.getItem('almuatamad_config')) || DEFAULT_CONFIG;
+    if (!config.sheikhs || !config.sheikhs.length) config.sheikhs = DEFAULT_CONFIG.sheikhs;
+
     let fatwas = [];
     let pendingItems = [];
     let isUnlocked = false;
@@ -390,6 +395,31 @@
     function setDbStatus(ok, text) {
       const el = document.getElementById('db-status');
       el.innerHTML = `<span class="w-2 h-2 rounded-full ${ok ? 'bg-emerald-400' : 'bg-amber-400'}"></span><span>${text}</span>`;
+    }
+
+    function normalizePhone(raw) {
+      let digits = (raw || '').replace(/[^0-9]/g, '');
+      if (digits.startsWith('00')) digits = digits.slice(2);
+      if (digits.length === 8) digits = '973' + digits;
+      return digits;
+    }
+
+    function buildSheikhWhatsAppUrl(name, category, question) {
+      const primarySheikh = config.sheikhs[0] || DEFAULT_CONFIG.sheikhs[0];
+      const phone = normalizePhone(primarySheikh.phone);
+      const platformUrl = (config.siteUrl && config.siteUrl.trim()) ? config.siteUrl.trim() : window.location.href;
+      const message =
+`السلام عليكم ورحمة الله وبركاته سماحة الشيخ
+وردت مسألة شرعية جديدة عبر ${config.title}:
+
+• السائل: ${name}
+• الباب: ${category}
+• المسألة:
+${question}
+
+للإجابة والاعتماد عبر المنصة:
+${platformUrl}`;
+      return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     }
 
     async function hashPin(pin) {
@@ -509,6 +539,8 @@
 
         document.getElementById('modal-acc-name').textContent = name;
         document.getElementById('modal-acc-pin').textContent = pin;
+        document.getElementById('whatsapp-sheikh-link').href = buildSheikhWhatsAppUrl(name, category, question);
+
         const modal = document.getElementById('confirm-modal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -748,7 +780,7 @@
 
     window.addSheikh = function() {
       const name = document.getElementById('new-sheikh-name').value.trim();
-      const phone = (document.getElementById('new-sheikh-phone').value || '').replace(/[^0-9]/g, '');
+      const phone = normalizePhone(document.getElementById('new-sheikh-phone').value);
       if (!name || !phone) return alert('أدخل اسم الشيخ ورقم الواتساب');
       config.sheikhs.push({ name, phone });
       document.getElementById('new-sheikh-name').value = '';
