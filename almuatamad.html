@@ -93,7 +93,7 @@
             <div>
               <label class="block text-sm font-bold text-stone-700 mb-1">رمز المتابعة <span class="text-red-600">*</span></label>
               <input type="text" id="q-pin" required minlength="4" maxlength="20" placeholder="مثال: 7741" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-teal-700 focus:border-teal-700 outline-none text-sm" />
-              <span class="text-[11px] text-stone-400">تستخدم هذا الاسم والرمز لاحقاً لفتح حسابك ومتابعة الإجابة</span>
+              <span class="text-[11px] text-stone-400">تستخدم هذا الاسم والرمز لاحقاً لفتح حسابك ومتابعة جميع مسائلك وأجوبتها</span>
             </div>
           </div>
 
@@ -185,8 +185,8 @@
         <div class="flex items-center gap-3 mb-5 border-b border-stone-100 pb-4">
           <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-lg">👤</span>
           <div>
-            <h2 class="text-xl font-extrabold text-teal-950">حساب السائل ومتابعة الإجابات</h2>
-            <p class="text-xs text-stone-500">أدخل اسم الحساب ورمز المتابعة لعرض مسائلك وحالة كل مسألة والإجابة المعتمدة</p>
+            <h2 class="text-xl font-extrabold text-teal-950">حساب السائل وأرشيف المسائل والإجابات</h2>
+            <p class="text-xs text-stone-500">أدخل اسم الحساب ورمز المتابعة لعرض جميع مسائلك السابقة والجديدة مع إجاباتها المحفوظة</p>
           </div>
         </div>
 
@@ -213,8 +213,8 @@
       <div id="account-results-box" class="hidden bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8 space-y-4">
         <div class="flex items-center justify-between border-b border-stone-100 pb-3">
           <div>
-            <h3 class="text-lg font-extrabold text-teal-950">مسائل الحساب: <span id="active-account-label" class="text-amber-700"></span></h3>
-            <p class="text-xs text-stone-500">تُحدّث الإجابات تلقائياً فور اعتمادها من بوابة المشايخ</p>
+            <h3 class="text-lg font-extrabold text-teal-950">أرشيف مسائل الحساب: <span id="active-account-label" class="text-amber-700"></span></h3>
+            <p class="text-xs text-stone-500">تُحفظ جميع مسائلك وأجوبتها وتُحدّث تلقائياً فور اعتمادها من بوابة المشايخ</p>
           </div>
           <button onclick="loadUserAccountQuestions()" class="px-3.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-bold transition">
             تحديث الآن ↻
@@ -364,7 +364,7 @@
     const DEFAULT_CONFIG = {
       title: "منصة المعتمد",
       subtitle: "صفحة تفاعلية للمسائل الشرعية على رأي صاحب المعتمد الشيخ عبدالله الستري (المقلد)",
-      siteUrl: window.location.href,
+      siteUrl: window.location.origin + window.location.pathname,
       password: "1214313",
       sheikhs: [
         { name: "الشيخ عبدالله الشيخ منصور الستري", phone: "97333000466" }
@@ -404,10 +404,18 @@
       return digits;
     }
 
+    function buildSheikhPortalUrl() {
+      const rawUrl = (config.siteUrl && config.siteUrl.trim())
+        ? config.siteUrl.trim()
+        : (window.location.origin + window.location.pathname);
+      const cleanUrl = rawUrl.split('#')[0].split('?')[0];
+      return `${cleanUrl}?tab=sheikh`;
+    }
+
     function buildSheikhWhatsAppUrl(name, category, question) {
       const primarySheikh = config.sheikhs[0] || DEFAULT_CONFIG.sheikhs[0];
       const phone = normalizePhone(primarySheikh.phone);
-      const platformUrl = (config.siteUrl && config.siteUrl.trim()) ? config.siteUrl.trim() : window.location.href;
+      const sheikhPortalUrl = buildSheikhPortalUrl();
       const message =
 `السلام عليكم ورحمة الله وبركاته سماحة الشيخ
 وردت مسألة شرعية جديدة عبر ${config.title}:
@@ -417,8 +425,8 @@
 • المسألة:
 ${question}
 
-للإجابة والاعتماد عبر المنصة:
-${platformUrl}`;
+للدخول مباشرة إلى بوابة المشايخ والإجابة:
+${sheikhPortalUrl}`;
       return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     }
 
@@ -426,6 +434,48 @@ ${platformUrl}`;
       const data = new TextEncoder().encode(pin.trim());
       const digest = await crypto.subtle.digest('SHA-256', data);
       return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function getAccountArchiveKey(nameLower, pinHash) {
+      return `almuatamad_archive_${encodeURIComponent(nameLower)}_${pinHash.slice(0, 16)}`;
+    }
+
+    function readAccountArchive(nameLower, pinHash) {
+      try {
+        const raw = localStorage.getItem(getAccountArchiveKey(nameLower, pinHash));
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveAccountArchive(nameLower, pinHash, items) {
+      try {
+        localStorage.setItem(getAccountArchiveKey(nameLower, pinHash), JSON.stringify(items));
+      } catch (e) {
+        console.warn('تعذر حفظ الأرشيف محلياً:', e);
+      }
+    }
+
+    function mergeArchiveItems(existingList, incomingList) {
+      const map = new Map();
+      [...existingList, ...incomingList].forEach((item, idx) => {
+        const key = item.id || `${item.createdAt || idx}_${(item.question || '').slice(0, 24)}`;
+        const prev = map.get(key);
+        if (!prev) {
+          map.set(key, item);
+        } else {
+          const hasNewAnswer = item.status === 'answered' && item.answer;
+          const hadOldAnswer = prev.status === 'answered' && prev.answer;
+          map.set(key, {
+            ...prev,
+            ...item,
+            answer: hasNewAnswer ? item.answer : (hadOldAnswer ? prev.answer : (item.answer || prev.answer || "")),
+            status: hasNewAnswer || hadOldAnswer ? 'answered' : (item.status || prev.status || 'pending')
+          });
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     }
 
     function applyConfigToUI() {
@@ -518,10 +568,12 @@ ${platformUrl}`;
       const pin = verifiedIdentity.pin;
       const category = document.getElementById('q-category').value;
       const question = document.getElementById('q-text').value.trim();
+      const createdAt = Date.now();
+      const dateStr = new Date().toLocaleDateString('ar-BH');
 
       try {
         const pinHash = await hashPin(pin);
-        await addDoc(collection(db, "questions"), {
+        const docRef = await addDoc(collection(db, "questions"), {
           accountName: name,
           accountNameLower: name.toLowerCase(),
           pinHash,
@@ -529,9 +581,25 @@ ${platformUrl}`;
           question,
           answer: "",
           status: "pending",
-          createdAt: Date.now(),
-          date: new Date().toLocaleDateString('ar-BH')
+          createdAt,
+          date: dateStr
         });
+
+        const nameLower = name.toLowerCase();
+        const prevArchive = readAccountArchive(nameLower, pinHash);
+        const updatedArchive = mergeArchiveItems(prevArchive, [{
+          id: docRef.id,
+          accountName: name,
+          accountNameLower: nameLower,
+          pinHash,
+          category,
+          question,
+          answer: "",
+          status: "pending",
+          createdAt,
+          date: dateStr
+        }]);
+        saveAccountArchive(nameLower, pinHash, updatedArchive);
 
         lastSubmittedAcc = { name, pin };
         currentAccount = { name, pin };
@@ -591,53 +659,69 @@ ${platformUrl}`;
       document.getElementById('account-results-box').classList.add('hidden');
     };
 
+    function renderAccountQuestionsList(items) {
+      const list = document.getElementById('account-questions-list');
+      if (!items.length) {
+        list.innerHTML = `<p class="text-sm text-stone-500 text-center py-6 bg-stone-50 rounded-xl border border-stone-200">لم يتم العثور على مسائل مطابقة لهذا الاسم ورمز المتابعة. تأكد من كتابتهما بدقة أو أرسل مسألة جديدة من الرئيسية.</p>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item, index) => {
+        const answered = item.status === 'answered' && item.answer;
+        return `
+          <article class="p-5 rounded-xl border ${answered ? 'border-emerald-200 bg-emerald-50/30' : 'border-amber-200 bg-amber-50/30'} space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-teal-900/10 text-teal-900 font-bold">#${items.length - index} — ${item.category}</span>
+                <span class="px-2.5 py-0.5 rounded-full font-bold ${answered ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                  ${answered ? 'تمت الإجابة ✓' : 'قيد المراجعة ⏳'}
+                </span>
+              </div>
+              <span class="text-stone-400">${item.date || ''}</span>
+            </div>
+            <h4 class="font-bold text-stone-900 text-base leading-relaxed">س: ${item.question}</h4>
+            ${answered
+              ? `<div class="bg-white p-4 rounded-xl border border-emerald-200 text-stone-800 text-sm leading-relaxed whitespace-pre-line"><strong class="text-emerald-800">الجواب المعتمد:</strong> ${item.answer}</div>`
+              : `<p class="text-xs text-stone-500 bg-white/80 p-3 rounded-xl border border-amber-200/70">لم يتم اعتماد الجواب بعد؛ سيظهر هنا فور إجابة الشيخ عليه.</p>`
+            }
+          </article>
+        `;
+      }).join('');
+    }
+
     window.loadUserAccountQuestions = async function() {
       if (!currentAccount) return;
       const box = document.getElementById('account-results-box');
       const list = document.getElementById('account-questions-list');
       document.getElementById('active-account-label').textContent = currentAccount.name;
       box.classList.remove('hidden');
-      list.innerHTML = `<p class="text-sm text-stone-400 py-4 text-center">جاري تحميل مسائل الحساب...</p>`;
+
+      const nameLower = currentAccount.name.toLowerCase();
+      const pinHash = await hashPin(currentAccount.pin);
+      let archiveItems = readAccountArchive(nameLower, pinHash);
+
+      if (archiveItems.length) {
+        renderAccountQuestionsList(archiveItems);
+      } else {
+        list.innerHTML = `<p class="text-sm text-stone-400 py-4 text-center">جاري تحميل مسائل الحساب...</p>`;
+      }
 
       try {
-        const pinHash = await hashPin(currentAccount.pin);
         const qRef = query(
           collection(db, "questions"),
-          where("accountNameLower", "==", currentAccount.name.toLowerCase()),
+          where("accountNameLower", "==", nameLower),
           where("pinHash", "==", pinHash)
         );
         const snap = await getDocs(qRef);
-        const items = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-        if (!items.length) {
-          list.innerHTML = `<p class="text-sm text-stone-500 text-center py-6 bg-stone-50 rounded-xl border border-stone-200">لم يتم العثور على مسائل مطابقة لهذا الاسم ورمز المتابعة. تأكد من كتابتهما بدقة أو أرسل مسألة جديدة من الرئيسية.</p>`;
-          return;
-        }
-
-        list.innerHTML = items.map(item => {
-          const answered = item.status === 'answered' && item.answer;
-          return `
-            <article class="p-5 rounded-xl border ${answered ? 'border-emerald-200 bg-emerald-50/30' : 'border-amber-200 bg-amber-50/30'} space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-md bg-teal-900/10 text-teal-900 font-bold">${item.category}</span>
-                  <span class="px-2.5 py-0.5 rounded-full font-bold ${answered ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                    ${answered ? 'تمت الإجابة ✓' : 'قيد المراجعة ⏳'}
-                  </span>
-                </div>
-                <span class="text-stone-400">${item.date || ''}</span>
-              </div>
-              <h4 class="font-bold text-stone-900 text-base leading-relaxed">س: ${item.question}</h4>
-              ${answered
-                ? `<div class="bg-white p-4 rounded-xl border border-emerald-200 text-stone-800 text-sm leading-relaxed whitespace-pre-line"><strong class="text-emerald-800">الجواب المعتمد:</strong> ${item.answer}</div>`
-                : `<p class="text-xs text-stone-500 bg-white/80 p-3 rounded-xl border border-amber-200/70">لم يتم اعتماد الجواب بعد؛ سيظهر هنا فور إجابة الشيخ عليه.</p>`
-              }
-            </article>
-          `;
-        }).join('');
+        const cloudItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const merged = mergeArchiveItems(archiveItems, cloudItems);
+        saveAccountArchive(nameLower, pinHash, merged);
+        renderAccountQuestionsList(merged);
       } catch (err) {
         console.error(err);
-        list.innerHTML = `<p class="text-sm text-red-600 text-center py-4">حدث خطأ أثناء جلب بيانات الحساب من قاعدة البيانات.</p>`;
+        if (!archiveItems.length) {
+          list.innerHTML = `<p class="text-sm text-red-600 text-center py-4">حدث خطأ أثناء جلب بيانات الحساب من قاعدة البيانات.</p>`;
+        }
       }
     };
 
@@ -734,10 +818,11 @@ ${platformUrl}`;
       btn.textContent = 'جاري الاعتماد والنشر...';
 
       try {
+        const answeredAt = Date.now();
         await updateDoc(doc(db, "questions", item.id), {
           answer,
           status: "answered",
-          answeredAt: Date.now()
+          answeredAt
         });
 
         await addDoc(collection(db, "fatwas"), {
@@ -746,8 +831,19 @@ ${platformUrl}`;
           question: item.question,
           answer,
           date: item.date || new Date().toLocaleDateString('ar-BH'),
-          createdAt: Date.now()
+          createdAt: answeredAt
         });
+
+        if (item.accountNameLower && item.pinHash) {
+          const prevArchive = readAccountArchive(item.accountNameLower, item.pinHash);
+          const updatedArchive = mergeArchiveItems(prevArchive, [{
+            ...item,
+            answer,
+            status: "answered",
+            answeredAt
+          }]);
+          saveAccountArchive(item.accountNameLower, item.pinHash, updatedArchive);
+        }
 
         alert('تم اعتماد الجواب وإرساله إلى حساب السائل ونشره في المكتبة بنجاح!');
         await loadPendingFromCloud();
@@ -805,6 +901,13 @@ ${platformUrl}`;
 
     applyConfigToUI();
     loadLibraryFromCloud();
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedTab = params.get('tab');
+    if (requestedTab && ['home', 'account', 'sheikh', 'settings'].includes(requestedTab)) {
+      switchTab(requestedTab);
+    }
   </script>
 </body>
 </html>
+
