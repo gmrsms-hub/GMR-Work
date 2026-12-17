@@ -33,10 +33,10 @@
       <!-- شعار المنصة -->
       <div class="mb-3 flex justify-center">
         <div class="w-24 h-24 md:w-28 md:h-28 rounded-2xl bg-[#fbfaf7] p-1.5 shadow-xl border-2 border-amber-400/90 flex items-center justify-center overflow-hidden">
-          <img id="platform-logo" src="logo.png" alt="شعار منصة المعتمد للمسائل الشرعية" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');" />
+          <img id="platform-logo" src="logo.PNG" alt="شعار منصة المعتمد للمسائل الشرعية" class="w-full h-full object-contain rounded-xl" />
           <div id="logo-fallback" class="hidden w-full h-full flex flex-col items-center justify-center text-teal-950 font-amiri font-bold text-sm leading-tight">
             <span>المعتمد</span>
-            <span class="text-[11px] text-amber-700 font-sans">logo.png</span>
+            <span id="logo-fallback-name" class="text-[11px] text-amber-700 font-sans">logo.PNG</span>
           </div>
         </div>
       </div>
@@ -55,26 +55,31 @@
         <span>جاري الاتصال بقاعدة البيانات...</span>
       </div>
 
-      <!-- أزرار التنقل -->
-      <nav class="mt-6 flex flex-wrap justify-center gap-2">
-        <button onclick="switchTab('account')" id="nav-account" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-amber-500 text-slate-900 shadow transition">
-          حساب الزائر
-        </button>
-        <button onclick="switchTab('library')" id="nav-library" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition">
-          مكتبة المسائل
-        </button>
-        <button onclick="switchTab('sheikh')" id="nav-sheikh" class="hidden nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition">
-          بوابة المشايخ
-        </button>
-        <button onclick="switchTab('settings')" id="nav-settings" class="hidden nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition">
-          الإعدادات والتحكم
-        </button>
-        <button onclick="switchTab('admin-login')" id="nav-admin-login" class="px-4 py-2 rounded-lg text-sm font-bold bg-black/25 hover:bg-black/40 text-amber-200 border border-amber-400/30 transition">
-          دخول الإدارة / المشايخ
-        </button>
-        <button onclick="exitAdminMode()" id="nav-exit-admin" class="hidden px-4 py-2 rounded-lg text-sm font-bold bg-red-500/20 hover:bg-red-500/35 text-red-100 border border-red-300/30 transition">
-          خروج الإدارة
-        </button>
+      <!-- أزرار التنقل: تبويبات الزائر في المقدمة، ودخول الإدارة في أقصى اليسار -->
+      <nav class="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+          <button onclick="switchTab('account')" id="nav-account" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-amber-500 text-slate-900 shadow transition">
+            حساب الزائر
+          </button>
+          <button onclick="switchTab('library')" id="nav-library" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition">
+            مكتبة المسائل
+          </button>
+          <button onclick="switchTab('sheikh')" id="nav-sheikh" class="hidden nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition">
+            بوابة المشايخ
+          </button>
+          <button onclick="switchTab('settings')" id="nav-settings" class="hidden nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-white/10 text-white hover:bg-white/20 transition">
+            الإعدادات والتحكم
+          </button>
+        </div>
+
+        <div class="flex items-center justify-center sm:justify-end gap-2 w-full sm:w-auto">
+          <button onclick="switchTab('admin-login')" id="nav-admin-login" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold bg-black/25 hover:bg-black/40 text-amber-200 border border-amber-400/30 transition">
+            دخول الإدارة / المشايخ
+          </button>
+          <button onclick="exitAdminMode()" id="nav-exit-admin" class="hidden px-4 py-2 rounded-lg text-sm font-bold bg-red-500/20 hover:bg-red-500/35 text-red-100 border border-red-300/30 transition">
+            خروج الإدارة
+          </button>
+        </div>
       </nav>
     </div>
   </header>
@@ -257,7 +262,12 @@
           </div>
           <div>
             <label class="block text-sm font-bold text-stone-700 mb-1">مسار أو رابط صورة الشعار</label>
-            <input type="text" id="set-logo" dir="ltr" placeholder="logo.png" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm text-left" />
+            <div class="flex gap-2">
+              <input type="text" id="set-logo" dir="ltr" placeholder="logo.PNG" class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-sm text-left" />
+              <button type="button" onclick="testLogoPath()" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 text-xs font-bold shrink-0">
+                فحص الشعار
+              </button>
+            </div>
           </div>
           <div>
             <label class="block text-sm font-bold text-stone-700 mb-1">رمز دخول المشايخ والإدارة</label>
@@ -385,7 +395,7 @@
       title: "منصة المعتمد",
       subtitle: "صفحة تفاعلية للمسائل الشرعية على رأي صاحب المعتمد الشيخ عبدالله الستري (المقلد)",
       siteUrl: window.location.origin + window.location.pathname,
-      logoUrl: "logo.png",
+      logoUrl: "logo.PNG",
       password: "1214313",
       nextSheikhIndex: 0,
       sheikhs: [
@@ -408,7 +418,7 @@
     let config = JSON.parse(localStorage.getItem('almuatamad_config')) || DEFAULT_CONFIG;
     if (!config.sheikhs || !config.sheikhs.length) config.sheikhs = [...DEFAULT_CONFIG.sheikhs];
     if (typeof config.nextSheikhIndex !== 'number') config.nextSheikhIndex = 0;
-    if (!config.logoUrl) config.logoUrl = "logo.png";
+    if (!config.logoUrl) config.logoUrl = "logo.PNG";
 
     let editingSheikhIndex = null;
     let fatwas = [];
@@ -504,18 +514,69 @@
       return Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     }
 
+    function resolveLogoCandidates(primaryPath) {
+      const clean = (primaryPath || 'logo.PNG').trim();
+      const baseNoExt = clean.replace(/\.(png|jpg|jpeg|webp)$/i, '');
+      const candidates = [
+        clean,
+        `${baseNoExt}.PNG`,
+        `${baseNoExt}.png`,
+        `${baseNoExt}.jpg`,
+        `${baseNoExt}.JPG`,
+        `${baseNoExt}.jpeg`,
+        `${baseNoExt}.webp`,
+        'logo.PNG',
+        'logo.png',
+        'Logo.png',
+        'logo.jpg'
+      ];
+      return [...new Set(candidates)];
+    }
+
+    function loadLogoWithFallback(primaryPath) {
+      const logoImg = document.getElementById('platform-logo');
+      const logoFallback = document.getElementById('logo-fallback');
+      const fallbackName = document.getElementById('logo-fallback-name');
+      const candidates = resolveLogoCandidates(primaryPath);
+      const cacheBuster = `cb=${Date.now()}`;
+      let attempt = 0;
+
+      logoFallback.classList.add('hidden');
+      logoImg.classList.remove('hidden');
+
+      function tryNext() {
+        if (attempt >= candidates.length) {
+          logoImg.classList.add('hidden');
+          fallbackName.textContent = primaryPath || 'logo.PNG';
+          logoFallback.classList.remove('hidden');
+          return;
+        }
+        const current = candidates[attempt++];
+        const sep = current.includes('?') ? '&' : '?';
+        logoImg.onload = () => {
+          logoFallback.classList.add('hidden');
+          logoImg.classList.remove('hidden');
+        };
+        logoImg.onerror = tryNext;
+        logoImg.src = `${current}${sep}${cacheBuster}`;
+      }
+
+      tryNext();
+    }
+
+    window.testLogoPath = function() {
+      const inputVal = (document.getElementById('set-logo').value || 'logo.PNG').trim();
+      config.logoUrl = inputVal;
+      localStorage.setItem('almuatamad_config', JSON.stringify(config));
+      loadLogoWithFallback(inputVal);
+    };
+
     function applyConfigToUI() {
       document.title = config.title + " للمسائل الشرعية";
       document.getElementById('site-title').textContent = config.title;
       document.getElementById('site-subtitle').textContent = config.subtitle;
       document.getElementById('footer-text').textContent = config.title + " للمسائل الشرعية";
-
-      const logoImg = document.getElementById('platform-logo');
-      const logoFallback = document.getElementById('logo-fallback');
-      const targetLogo = (config.logoUrl && config.logoUrl.trim()) ? config.logoUrl.trim() : "logo.png";
-      logoFallback.classList.add('hidden');
-      logoImg.style.display = 'block';
-      logoImg.src = targetLogo;
+      loadLogoWithFallback(config.logoUrl || "logo.PNG");
     }
 
     function syncNavigationByRole() {
@@ -561,6 +622,23 @@
       document.getElementById('visitor-question-card').classList.add('hidden');
     };
 
+    function setActiveNavButton(tab) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-500', 'text-slate-900', 'shadow');
+        if (btn.id === 'nav-admin-login') {
+          btn.classList.add('bg-black/25', 'hover:bg-black/40', 'text-amber-200', 'border', 'border-amber-400/30');
+        } else {
+          btn.classList.add('bg-white/10', 'text-white', 'hover:bg-white/20');
+        }
+      });
+
+      const activeBtn = document.getElementById('nav-' + tab);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-white/10', 'text-white', 'hover:bg-white/20', 'bg-black/25', 'hover:bg-black/40', 'text-amber-200');
+        activeBtn.classList.add('bg-amber-500', 'text-slate-900', 'shadow');
+      }
+    }
+
     window.switchTab = function(tab) {
       if ((tab === 'sheikh' || tab === 'settings') && !isAdminUnlocked) {
         tab = 'admin-login';
@@ -569,21 +647,12 @@
       ['account', 'library', 'admin-login', 'sheikh', 'settings'].forEach(t => {
         const section = document.getElementById('tab-' + t);
         if (section) section.classList.add('hidden');
-        const btn = document.getElementById('nav-' + t);
-        if (btn && btn.classList.contains('nav-btn')) {
-          btn.classList.remove('bg-amber-500', 'text-slate-900');
-          btn.classList.add('bg-white/10', 'text-white');
-        }
       });
 
       const activeSection = document.getElementById('tab-' + tab);
       if (activeSection) activeSection.classList.remove('hidden');
 
-      const activeBtn = document.getElementById('nav-' + tab);
-      if (activeBtn && activeBtn.classList.contains('nav-btn')) {
-        activeBtn.classList.remove('bg-white/10', 'text-white');
-        activeBtn.classList.add('bg-amber-500', 'text-slate-900');
-      }
+      setActiveNavButton(tab);
 
       if (tab === 'account' && currentAccount) {
         document.getElementById('visitor-name').value = currentAccount.name;
@@ -1018,7 +1087,7 @@ ${portalUrl}`;
       document.getElementById('set-title').value = config.title;
       document.getElementById('set-subtitle').value = config.subtitle;
       document.getElementById('set-url').value = config.siteUrl || '';
-      document.getElementById('set-logo').value = config.logoUrl || 'logo.png';
+      document.getElementById('set-logo').value = config.logoUrl || 'logo.PNG';
       document.getElementById('set-password').value = config.password;
     }
 
@@ -1137,7 +1206,7 @@ ${portalUrl}`;
       config.title = document.getElementById('set-title').value.trim() || DEFAULT_CONFIG.title;
       config.subtitle = document.getElementById('set-subtitle').value.trim();
       config.siteUrl = document.getElementById('set-url').value.trim();
-      config.logoUrl = document.getElementById('set-logo').value.trim() || 'logo.png';
+      config.logoUrl = document.getElementById('set-logo').value.trim() || 'logo.PNG';
       config.password = document.getElementById('set-password').value.trim() || '1214313';
       localStorage.setItem('almuatamad_config', JSON.stringify(config));
       applyConfigToUI();
