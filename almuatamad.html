@@ -291,16 +291,32 @@
         </div>
 
         <!-- ترتيب المشايخ للتوزيع الدوري -->
-        <div class="border-t border-stone-200 pt-6 space-y-3">
+        <div class="border-t border-stone-200 pt-6 space-y-4">
           <div>
             <h3 class="text-base font-extrabold text-teal-950">ترتيب المشايخ في التوزيع الدوري</h3>
-            <p class="text-xs text-stone-500">تُوزّع المسائل بالترتيب (الأول، ثم الثاني، ثم الثالث، ثم تعود للأول) ويُفتح واتساب للشيخ صاحب الدور فقط</p>
+            <p class="text-xs text-stone-500">تُوزّع المسائل بالترتيب (الأول، ثم الثاني، ثم الثالث، ثم تعود للأول) ويمكنك إضافة شيخ أو تعديل بياناته أو حذفه</p>
           </div>
-          <div id="sheikhs-admin-list" class="space-y-2"></div>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="new-sheikh-name" placeholder="اسم الشيخ (مثال: الشيخ الثاني)" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-sm" />
-            <input type="tel" id="new-sheikh-phone" placeholder="رقم واتساب الشيخ (مثال: 97333000466)" dir="ltr" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-sm text-right" />
-            <button type="button" onclick="addSheikh()" class="px-4 py-2 rounded-xl bg-teal-800 text-white text-sm font-bold">+ إضافة</button>
+
+          <div id="sheikhs-admin-list" class="space-y-2.5"></div>
+
+          <!-- نموذج إضافة شيخ جديد بمربعات واضحة -->
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
+            <div class="text-xs font-extrabold text-teal-950">إضافة شيخ جديد إلى قائمة التوزيع الدوري</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">اسم الشيخ <span class="text-red-600">*</span></label>
+                <input type="text" id="new-sheikh-name" placeholder="مثال: الشيخ الثاني" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm outline-none focus:ring-2 focus:ring-teal-700" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">رقم واتساب الشيخ</label>
+                <input type="tel" id="new-sheikh-phone" dir="ltr" placeholder="97333000466" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-left outline-none focus:ring-2 focus:ring-teal-700" />
+              </div>
+            </div>
+            <div>
+              <button type="button" onclick="addSheikh()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-800 hover:bg-teal-900 text-white text-xs font-bold shadow transition">
+                + إضافة شيخ للقائمة
+              </button>
+            </div>
           </div>
         </div>
 
@@ -413,6 +429,7 @@
     if (!config.sheikhs || !config.sheikhs.length) config.sheikhs = [...DEFAULT_CONFIG.sheikhs];
     if (typeof config.nextSheikhIndex !== 'number') config.nextSheikhIndex = 0;
 
+    let editingSheikhIndex = null;
     let fatwas = [];
     let pendingItems = [];
     let isUnlocked = false;
@@ -580,6 +597,7 @@
 
     window.lockPortals = function() {
       isUnlocked = false;
+      editingSheikhIndex = null;
       ['sheikh', 'settings'].forEach(t => {
         document.getElementById(t + '-lock').classList.remove('hidden');
         document.getElementById(t + '-content').classList.add('hidden');
@@ -998,27 +1016,113 @@ ${portalUrl}`;
 
     function renderSheikhsAdmin() {
       const list = document.getElementById('sheikhs-admin-list');
-      list.innerHTML = config.sheikhs.map((s, i) => `
-        <div class="flex items-center justify-between bg-stone-50 px-3.5 py-2 rounded-xl border border-stone-200 text-sm">
-          <span><strong>#${i + 1} — ${s.name}</strong> — <span dir="ltr">${s.phone}</span></span>
-          ${config.sheikhs.length > 1 ? `<button type="button" onclick="removeSheikh(${i})" class="text-red-600 text-xs font-bold">حذف</button>` : ''}
-        </div>
-      `).join('');
+      list.innerHTML = config.sheikhs.map((s, i) => {
+        if (editingSheikhIndex === i) {
+          return `
+            <div class="p-4 rounded-xl border-2 border-teal-700 bg-teal-50/40 space-y-3">
+              <div class="text-xs font-extrabold text-teal-950">تعديل بيانات الشيخ #${i + 1}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">اسم الشيخ</label>
+                  <input type="text" id="edit-sheikh-name-${i}" value="${(s.name || '').replace(/"/g, '&quot;')}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm outline-none focus:ring-2 focus:ring-teal-700" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">رقم واتساب الشيخ</label>
+                  <input type="tel" id="edit-sheikh-phone-${i}" dir="ltr" value="${(s.phone || '').replace(/"/g, '&quot;')}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm text-left outline-none focus:ring-2 focus:ring-teal-700" />
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="saveEditedSheikh(${i})" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
+                  حفظ التعديل
+                </button>
+                <button type="button" onclick="cancelEditSheikh()" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-bold transition">
+                  إلغاء
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-stone-50 px-4 py-3 rounded-xl border border-stone-200 text-sm">
+            <div>
+              <strong class="text-teal-950">#${i + 1} — ${s.name}</strong>
+              <span class="text-stone-500 text-xs mx-1">|</span>
+              <span dir="ltr" class="text-stone-700 font-medium">${s.phone || 'غير محدد'}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="startEditSheikh(${i})" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+                ✎ تعديل
+              </button>
+              ${config.sheikhs.length > 1
+                ? `<button type="button" onclick="removeSheikh(${i})" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-bold transition">حذف</button>`
+                : ''
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
+    window.startEditSheikh = function(i) {
+      editingSheikhIndex = i;
+      renderSheikhsAdmin();
+    };
+
+    window.cancelEditSheikh = function() {
+      editingSheikhIndex = null;
+      renderSheikhsAdmin();
+    };
+
+    window.saveEditedSheikh = function(i) {
+      const nameInput = document.getElementById('edit-sheikh-name-' + i);
+      const phoneInput = document.getElementById('edit-sheikh-phone-' + i);
+      const updatedName = (nameInput ? nameInput.value : '').trim();
+      const updatedPhone = normalizePhone(phoneInput ? phoneInput.value : '');
+
+      if (!updatedName) {
+        alert('يرجى إدخال اسم الشيخ');
+        return;
+      }
+
+      config.sheikhs[i] = {
+        name: updatedName,
+        phone: updatedPhone || config.sheikhs[i].phone || "97333000466"
+      };
+      editingSheikhIndex = null;
+      localStorage.setItem('almuatamad_config', JSON.stringify(config));
+      renderSheikhsAdmin();
+      alert('تم تحديث بيانات الشيخ بنجاح');
+    };
+
     window.addSheikh = function() {
-      const name = document.getElementById('new-sheikh-name').value.trim();
-      const phone = normalizePhone(document.getElementById('new-sheikh-phone').value);
-      if (!name) return alert('أدخل اسم الشيخ');
-      config.sheikhs.push({ name, phone });
-      document.getElementById('new-sheikh-name').value = '';
-      document.getElementById('new-sheikh-phone').value = '';
+      const nameInput = document.getElementById('new-sheikh-name');
+      const phoneInput = document.getElementById('new-sheikh-phone');
+      const name = (nameInput ? nameInput.value : '').trim();
+      const phone = normalizePhone(phoneInput ? phoneInput.value : '');
+      if (!name) {
+        alert('أدخل اسم الشيخ');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      config.sheikhs.push({ name, phone: phone || "97333000466" });
+      localStorage.setItem('almuatamad_config', JSON.stringify(config));
+      if (nameInput) nameInput.value = '';
+      if (phoneInput) phoneInput.value = '';
       renderSheikhsAdmin();
     };
 
     window.removeSheikh = function(i) {
+      if (config.sheikhs.length <= 1) {
+        alert('يجب الإبقاء على شيخ واحد على الأقل في القائمة');
+        return;
+      }
+      const confirmed = confirm(`هل تريد حذف "${config.sheikhs[i].name}" من قائمة التوزيع الدوري؟`);
+      if (!confirmed) return;
       config.sheikhs.splice(i, 1);
       config.nextSheikhIndex = 0;
+      if (editingSheikhIndex === i) editingSheikhIndex = null;
+      localStorage.setItem('almuatamad_config', JSON.stringify(config));
       renderSheikhsAdmin();
     };
 
